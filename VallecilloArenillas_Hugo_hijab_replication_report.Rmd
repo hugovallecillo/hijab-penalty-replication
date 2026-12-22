@@ -1,0 +1,626 @@
+---
+title: "Replicating and Extending \"The Hijab Penalty\""
+author: "Hugo Vallecillo Arenillas"
+date: "`r format(Sys.Date(), '%B %Y')`"
+output:
+  pdf_document:
+    latex_engine: xelatex
+fontsize: 11pt
+geometry: margin=1in
+header-includes:
+  - \usepackage{booktabs}
+  - \usepackage{float}
+  - \floatplacement{table}{H}
+  - \floatplacement{figure}{H}
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = FALSE, message = FALSE, warning = FALSE,
+                      fig.align = "center", fig.width = 6.5, fig.height = 3.2,
+                      out.width = "80%")
+library(dplyr)
+library(lubridate)
+library(estimatr)
+library(fixest)
+NSIM <- 10000
+```
+
+```{r data-authors, include=FALSE}
+# Authors' data cleaning (CPS_AJPS_Markdown.Rmd, Part I), unchanged except:
+# 1. fileEncoding = "macintosh" added to read.csv (mainoutcome.csv is Mac Roman encoded)
+# 2. plyr not loaded (unused in Part I; it masks dplyr functions)
+# 3. merge with postsurvey.csv omitted (survey analyses, SI Section G, not replicated)
+# Table 2 below is estimated with fixest::feols instead of lfe::felm (same model; identical estimates)
+# Importing main experimental data set with outcome
+phonecall <- read.csv(file="mainoutcome.csv", fileEncoding="macintosh")
+
+# Order the outcome variable based on unique ID and Q29 (whether the iteration was aborted and had a rerun)
+phonecall <- phonecall[order(phonecall$uniqueID, phonecall$Q29), ]
+
+# Delete botched iterations and only retain reruns
+phonecall <- phonecall %>%
+  group_by(uniqueID) %>%
+  top_n(-1, wt=RecordedDate)
+
+
+# Importing the randomization key with experimental conditions and uniqueIDs for iteration
+p1 <- read.csv(file="phonecall1.csv")
+p2 <- read.csv(file="phonecall2.csv")
+p3 <- read.csv(file="phonecall3.csv")
+p4 <- read.csv(file="phonecall4.csv")
+p5 <- read.csv(file="phonecall5.csv")
+p6 <- read.csv(file="phonecall6.csv")
+
+# Binding the full randomization matrix for phonecall experiment
+randphone <- rbind(p1, p2, p3, p4, p5, p6)
+
+# Subset the randomization matrix for relevant information
+myvarsp   <- c("uniqueID", "trtype", "ethnicity", "religion", "attitude")
+randphone <- randphone[myvarsp]
+
+# Now merge the outcome data with the randomization matrix
+phonecall <- merge(phonecall, randphone, by="uniqueID", all.x=TRUE)    
+# There is no funkiness with the merge (N stays the same)
+
+
+# verify that there are no duplicate values in the outcome data 
+# by checking the length of unique uniqueIDs and the nrows in data
+nrow(phonecall)                    
+length(unique(phonecall$uniqueID)) 
+phonecall$uniqueID[duplicated(phonecall$uniqueID)]
+
+
+
+##### 2. Coding Covariates for Analysis #####
+
+# Coding/formatting time of iteration
+phonecall$etime <- mdy_hm(phonecall$EndDate)
+phonecall$etime <- phonecall$etime + hours(6) # time zone adjustment
+# Coding times when train stations are likely more crowded
+phonecall$rush  <- ifelse(hour(phonecall$etime) < 10 | hour(phonecall$etime)>15, 1, 0)
+
+
+# Coding the iteration-level outcome: binary variable for any bystander helped
+phonecall$anyhelp <- ifelse(phonecall$thelp_1=="Helped" | 
+                            phonecall$thelp_2=="Helped" |
+                            phonecall$thelp_3=="Helped" |
+                            phonecall$thelp_4=="Helped" | 
+                            phonecall$thelp_5=="Helped", 1, 0)
+
+# Coding the iteration-level outcome: binary variable for whether any woman helped
+phonecall$womenhelp <- ifelse((phonecall$thelp_1=="Helped" & phonecall$charac.1_1=="F") |
+                              (phonecall$thelp_2=="Helped" & phonecall$charac.1_2=="F") |
+                              (phonecall$thelp_3=="Helped" & phonecall$charac.1_3=="F") |
+                              (phonecall$thelp_4=="Helped" & phonecall$charac.1_4=="F") | 
+                              (phonecall$thelp_5=="Helped" & phonecall$charac.1_5=="F"), 1, 0)
+
+# Coding the iteration-level outcome: binary variable for whether any man helped
+phonecall$menhelp <- ifelse((phonecall$thelp_1=="Helped" & phonecall$charac.1_1=="M") |
+                            (phonecall$thelp_2=="Helped" & phonecall$charac.1_2=="M") |
+                            (phonecall$thelp_3=="Helped" & phonecall$charac.1_3=="M") |
+                            (phonecall$thelp_4=="Helped" & phonecall$charac.1_4=="M") | 
+                            (phonecall$thelp_5=="Helped" & phonecall$charac.1_5=="M"), 1, 0)
+
+# Clearing out bystander characteristics for those the outcome was not coded
+phonecall$charac.1_1[phonecall$thelp_1==""] <- NA
+phonecall$charac.1_2[phonecall$thelp_2==""] <- NA
+phonecall$charac.1_3[phonecall$thelp_3==""] <- NA
+phonecall$charac.1_4[phonecall$thelp_4==""] <- NA
+phonecall$charac.1_5[phonecall$thelp_5==""] <- NA
+
+phonecall$charac.2_1[phonecall$thelp_1==""] <- NA
+phonecall$charac.2_2[phonecall$thelp_2==""] <- NA
+phonecall$charac.2_3[phonecall$thelp_3==""] <- NA
+phonecall$charac.2_4[phonecall$thelp_4==""] <- NA
+phonecall$charac.2_5[phonecall$thelp_5==""] <- NA
+
+phonecall$charac.3_1[phonecall$thelp_1==""] <- NA
+phonecall$charac.3_2[phonecall$thelp_2==""] <- NA
+phonecall$charac.3_3[phonecall$thelp_3==""] <- NA
+phonecall$charac.3_4[phonecall$thelp_4==""] <- NA
+phonecall$charac.3_5[phonecall$thelp_5==""] <- NA
+
+phonecall$charac.4_1[phonecall$thelp_1==""] <- NA
+phonecall$charac.4_2[phonecall$thelp_2==""] <- NA
+phonecall$charac.4_3[phonecall$thelp_3==""] <- NA
+phonecall$charac.4_4[phonecall$thelp_4==""] <- NA
+phonecall$charac.4_5[phonecall$thelp_5==""] <- NA
+
+# Coding count variables at the iteration level
+# count: number of bystanders who helped
+phonecall$counthelp <- apply(phonecall, 1, function(x) length(which(x=="Helped")))
+
+# count: number of female bystanders
+phonecall$women <- apply(phonecall, 1, function(x) length(which(x=="F")))
+
+phonecall$women <- ifelse((phonecall$thelp_1=="Walked away" | phonecall$thelp_1=="Wheelchair etc.") & phonecall$charac.1_1=="F", phonecall$women-1, phonecall$women)
+phonecall$women <- ifelse((phonecall$thelp_2=="Walked away" | phonecall$thelp_2=="Wheelchair etc.") & phonecall$charac.1_2=="F", phonecall$women-1, phonecall$women)
+phonecall$women <- ifelse((phonecall$thelp_3=="Walked away" | phonecall$thelp_3=="Wheelchair etc.") & phonecall$charac.1_3=="F", phonecall$women-1, phonecall$women)
+phonecall$women <- ifelse((phonecall$thelp_4=="Walked away" | phonecall$thelp_4=="Wheelchair etc.") & phonecall$charac.1_4=="F", phonecall$women-1, phonecall$women)
+phonecall$women <- ifelse((phonecall$thelp_5=="Walked away" | phonecall$thelp_5=="Wheelchair etc.") & phonecall$charac.1_5=="F", phonecall$women-1, phonecall$women)
+
+# count: number of bystanders with headphones
+phonecall$hpcount <- ifelse(phonecall$charac.2_1=="Y", 1, 0)
+phonecall$hpcount <- ifelse(phonecall$charac.2_2=="Y", phonecall$hpcount+1, phonecall$hpcount)
+phonecall$hpcount <- ifelse(phonecall$charac.2_3=="Y", phonecall$hpcount+1, phonecall$hpcount)
+phonecall$hpcount <- ifelse(phonecall$charac.2_4=="Y", phonecall$hpcount+1, phonecall$hpcount)
+phonecall$hpcount <- ifelse(phonecall$charac.2_5=="Y", phonecall$hpcount+1, phonecall$hpcount)
+
+# count: number of bystanders that are perceived to be non-natives
+phonecall$immcount <- ifelse(phonecall$charac.3_1=="Y", 1, 0)
+phonecall$immcount <- ifelse(phonecall$charac.3_2=="Y", phonecall$immcount+1, phonecall$immcount)
+phonecall$immcount <- ifelse(phonecall$charac.3_3=="Y", phonecall$immcount+1, phonecall$immcount)
+phonecall$immcount <- ifelse(phonecall$charac.3_4=="Y", phonecall$immcount+1, phonecall$immcount)
+phonecall$immcount <- ifelse(phonecall$charac.3_5=="Y", phonecall$immcount+1, phonecall$immcount)
+
+# count: number of bystanders perceived to be less than 30 years old
+phonecall$youngcount <- ifelse(phonecall$charac.4_1=="<30", 1, 0)
+phonecall$youngcount <- ifelse(phonecall$charac.4_2=="<30", phonecall$youngcount+1, phonecall$youngcount)
+phonecall$youngcount <- ifelse(phonecall$charac.4_3=="<30", phonecall$youngcount+1, phonecall$youngcount)
+phonecall$youngcount <- ifelse(phonecall$charac.4_4=="<30", phonecall$youngcount+1, phonecall$youngcount)
+phonecall$youngcount <- ifelse(phonecall$charac.4_5=="<30", phonecall$youngcount+1, phonecall$youngcount)
+
+# Coding team numbers
+phonecall$team[phonecall$uniqueID>1000 & phonecall$uniqueID<2000] <- 1
+phonecall$team[phonecall$uniqueID>2000 & phonecall$uniqueID<3000] <- 2
+phonecall$team[phonecall$uniqueID>3000 & phonecall$uniqueID<4000] <- 3
+phonecall$team[phonecall$uniqueID>4000 & phonecall$uniqueID<5000] <- 4
+phonecall$team[phonecall$uniqueID>5000 & phonecall$uniqueID<6000] <- 5
+phonecall$team[phonecall$uniqueID>6000 & phonecall$uniqueID<7000] <- 6
+
+# Coding region
+phonecall$region <- NA
+phonecall$region <- ifelse(phonecall$team=="1" | phonecall$team=="2" | phonecall$team=="3" | phonecall$team=="4" , 1, 2)
+
+west <- phonecall[which(phonecall$region==1), ]
+east <- phonecall[which(phonecall$region==2), ]
+
+
+# bystandernew substract bystanders who walked away / or were in a wheelchair
+phonecall$waway <- apply(phonecall, 1, function(x) length(which(x=="Walked away")))
+phonecall$wheel <- apply(phonecall, 1, function(x) length(which(x=="Wheelchair etc.")))
+
+phonecall$unable <- phonecall$waway + phonecall$wheel
+
+# count: number of bystanders who were in the iteration
+phonecall$valid <- apply(phonecall, 1, function(x) length(which(x=="Helped" | x=="Did Not Help" | 
+                                                                x== "Walked away" | x== "Wheelchair etc.")))
+phonecall$bystandervalid <- phonecall$valid - phonecall$unable
+
+
+# proportion: women who helped / total bystanders
+phonecall$femprop <- phonecall$women/phonecall$bystander
+
+# proportion: bystanders who helped / total valid bystanders
+phonecall$pcthelp <- phonecall$counthelp/phonecall$bystandervalid
+
+# coding scene gender composition 
+phonecall$composition <- NA
+phonecall$composition[phonecall$bystandervalid==phonecall$women] <- 1 #women only
+phonecall$composition[phonecall$women==0] <- 0 # men only
+phonecall$composition[phonecall$women > 0 & phonecall$women<phonecall$bystandervalid] <- 2
+
+# coding total number of men
+phonecall$men <- phonecall$bystandervalid - phonecall$women
+
+##### 3. Coding Experimental Treatment Conditions and Comparisons #####
+
+### Discrimination Effects ###
+
+# H1: Immigrant vs native
+phonecall$h1[phonecall$trtype==1 | phonecall$trtype==2 | phonecall$trtype==3] <- 1
+phonecall$h1[phonecall$trtype==4 | phonecall$trtype==5 | phonecall$trtype==6] <- 1
+phonecall$h1[phonecall$trtype==7 | phonecall$trtype==8 | phonecall$trtype==9] <- 0
+
+# H1A: Immigrant vs native, progressive
+phonecall$h1a[phonecall$trtype==1 | phonecall$trtype==4] <- 1
+phonecall$h1a[phonecall$trtype==7 ] <- 0
+
+# H1B: Immigrant vs native, regressive
+phonecall$h1b[phonecall$trtype==2 | phonecall$trtype==5] <- 1
+phonecall$h1b[phonecall$trtype==8 ] <- 0
+
+# H1C: Immigrant vs native, neutral
+phonecall$h1c[phonecall$trtype==3 | phonecall$trtype==6] <- 1
+phonecall$h1c[phonecall$trtype==9 ] <- 0
+
+# H2: Hijab vs native
+phonecall$h2[phonecall$trtype==1 | phonecall$trtype==2 | phonecall$trtype==3] <- 1
+phonecall$h2[phonecall$trtype==7 | phonecall$trtype==8 | phonecall$trtype==9] <- 0
+
+# H2A: Hijab vs native, progressive
+phonecall$h2a[phonecall$trtype==1] <- 1
+phonecall$h2a[phonecall$trtype==7] <- 0
+
+# H2B: Hijab vs native, regressive
+phonecall$h2b[phonecall$trtype==2] <- 1
+phonecall$h2b[phonecall$trtype==8] <- 0
+
+# H2C: Hijab vs native, neutral
+phonecall$h2c[phonecall$trtype==3] <- 1
+phonecall$h2c[phonecall$trtype==9] <- 0
+
+# H3: Hijab vs no hijab
+phonecall$h3[phonecall$trtype==1 | phonecall$trtype==2 | phonecall$trtype==3] <- 1
+phonecall$h3[phonecall$trtype==4 | phonecall$trtype==5 | phonecall$trtype==6] <- 0
+
+# H3A: Hijab vs no hijab, progressive
+phonecall$h3a[phonecall$trtype==1] <- 1
+phonecall$h3a[phonecall$trtype==4] <- 0
+
+# H3B: Hijab vs no hijab, regressive
+phonecall$h3b[phonecall$trtype==2] <- 1
+phonecall$h3b[phonecall$trtype==5] <- 0
+
+# H3C: Hijab vs no hijab, neutral
+phonecall$h3c[phonecall$trtype==3] <- 1
+phonecall$h3c[phonecall$trtype==6] <- 0
+
+# H4: No hijab vs native
+phonecall$h4[phonecall$trtype==4 | phonecall$trtype==5 | phonecall$trtype==6] <- 1
+phonecall$h4[phonecall$trtype==7 | phonecall$trtype==8 | phonecall$trtype==9] <- 0
+
+
+### Message Effects ###
+
+# H5: progressive vs neutral
+phonecall$h5[phonecall$trtype==1 | phonecall$trtype==4 | phonecall$trtype==7] <- 1
+phonecall$h5[phonecall$trtype==3 | phonecall$trtype==6 | phonecall$trtype==9] <- 0
+
+# H5A: progressive vs neutral, hijab
+phonecall$h5a[phonecall$trtype==1] <- 1
+phonecall$h5a[phonecall$trtype==3] <- 0
+
+# H5B: progressive vs neutral, no hijab
+phonecall$h5b[phonecall$trtype==4] <- 1
+phonecall$h5b[phonecall$trtype==6] <- 0
+
+# H5C: progressive vs. neutral, native
+phonecall$h5c[phonecall$trtype==7] <- 1
+phonecall$h5c[phonecall$trtype==9] <- 0
+
+# H6: progressive vs regressive
+phonecall$h6[phonecall$trtype==1 | phonecall$trtype==4 | phonecall$trtype==7] <- 1
+phonecall$h6[phonecall$trtype==2 | phonecall$trtype==5 | phonecall$trtype==8] <- 0
+
+# H6A: progressive vs regressive, hijab
+phonecall$h6a[phonecall$trtype==1] <- 1
+phonecall$h6a[phonecall$trtype==2] <- 0
+
+# H6B: progressive vs regressive, no hijab
+phonecall$h6b[phonecall$trtype==4] <- 1
+phonecall$h6b[phonecall$trtype==5] <- 0
+
+# H6C: progressive vs regressive, native
+phonecall$h6c[phonecall$trtype==7] <- 1
+phonecall$h6c[phonecall$trtype==8] <- 0
+
+# H7: regressive vs neutral
+phonecall$h7[phonecall$trtype==2 | phonecall$trtype==5 | phonecall$trtype==8] <- 1
+phonecall$h7[phonecall$trtype==3 | phonecall$trtype==6 | phonecall$trtype==9] <- 0
+
+# H7A: regressive vs neutral, hijab
+phonecall$h7a[phonecall$trtype==2] <- 1
+phonecall$h7a[phonecall$trtype==3] <- 0
+
+# H7B: regressive vs neutral, no hijab
+phonecall$h7b[phonecall$trtype==5] <- 1
+phonecall$h7b[phonecall$trtype==6] <- 0
+
+# H7C: regressive vs neutral, native
+phonecall$h7c[phonecall$trtype==8] <- 1
+phonecall$h7c[phonecall$trtype==9] <- 0
+
+
+### Offsetting Effects ###
+
+# H8A: progressive immigrant vs neutral native
+phonecall$h8a[phonecall$trtype==1 | phonecall$trtype==4] <- 1
+phonecall$h8a[phonecall$trtype==9] <- 0
+
+# H8B: progressive immigrant vs regressive native
+phonecall$h8b[phonecall$trtype==1 | phonecall$trtype==4] <- 1
+phonecall$h8b[phonecall$trtype==8] <- 0
+
+
+# H9A: progressive hijab vs neutral native
+phonecall$h9a[phonecall$trtype==1] <- 1
+phonecall$h9a[phonecall$trtype==9] <- 0
+
+# H9B: progressive hijab vs regressive native
+phonecall$h9b[phonecall$trtype==1] <- 1
+phonecall$h9b[phonecall$trtype==8] <- 0
+
+# Foreign language vs German language
+phonecall$language[phonecall$trtype==10 | phonecall$trtype==11] <- 1
+phonecall$language[phonecall$trtype==3  | phonecall$trtype==6 ] <- 0
+
+phonelong <- reshape(data = phonecall,
+                     idvar = "uniqueID",
+                     varying = c("charac.1_1", "charac.1_2", "charac.1_3", "charac.1_4", "charac.1_5",
+                                 "charac.2_1", "charac.2_2", "charac.2_3", "charac.2_4", "charac.2_5",
+                                 "charac.3_1", "charac.3_2", "charac.3_3", "charac.3_4", "charac.3_5",
+                                 "charac.4_1", "charac.4_2", "charac.4_3", "charac.4_4", "charac.4_5",
+                                 "thelp_1", "thelp_2", "thelp_3", "thelp_4", "thelp_5"),
+                     sep = "_",
+                     timevar = "person",
+                     times = c(1,2,3,4,5),
+                     new.row.names= 1:20000,
+                     direction = "long")
+
+phonelong <- phonelong[order(phonelong$uniqueID, phonelong$person), ]
+
+# coding outcomes at the individual level
+phonelong$indhelp[phonelong$thelp=="Helped"] <- 1
+phonelong$indhelp[phonelong$thelp=="Did Not Help"] <- 0
+phonelong$indhelp[phonelong$thelp=="Walked away"] <- NA
+phonelong$indhelp[phonelong$thelp=="Wheelchair etc."] <- NA
+phonelong$female[phonelong$charac.1=="F"] <- 1
+phonelong$female[phonelong$charac.1=="M"] <- 0
+
+# characteristics
+phonelong$charac.2[phonelong$charac.2==""] <- NA
+phonelong$charac.3[phonelong$charac.3==""] <- NA
+phonelong$charac.4[phonelong$charac.4==""] <- NA
+
+phonelong$earphones <- ifelse(phonelong$charac.2=="Y", 1, 0)
+phonelong$native <- ifelse(phonelong$charac.3=="N", 1, 0)
+phonelong$below30   <- ifelse(phonelong$charac.4=="<30", 1, 0)
+
+# clearing out observations in which the outcome is walked away or wheelchair
+phonelong$female[phonelong$thelp=="Walked away"] <- NA
+phonelong$female[phonelong$thelp=="Wheelchair etc."] <- NA
+phonelong$charac.2[phonelong$thelp=="Walked away"] <- NA
+phonelong$charac.2[phonelong$thelp=="Wheelchair etc."] <- NA
+phonelong$charac.3[phonelong$thelp=="Walked away"] <- NA
+phonelong$charac.3[phonelong$thelp=="Wheelchair etc."] <- NA
+phonelong$charac.3[phonelong$thelp=="Walked away"] <- NA
+phonelong$charac.3[phonelong$thelp=="Wheelchair etc."] <- NA
+
+
+```
+
+```{r helpers, include=FALSE}
+bar_ci <- function(y, g, cols) {
+  m  <- tapply(y, g, mean)
+  se <- tapply(y, g, function(v) sd(v) / sqrt(length(v)))
+  n  <- tapply(y, g, length)
+  op <- par(mar = c(4.5, 4, 1, 1))
+  b  <- barplot(100 * m, names.arg = paste0(levels(g), "\n(N=", n, ")"),
+                ylim = c(0, 100), col = cols, border = NA,
+                ylab = "Assistance rate (%)", cex.names = 0.75, padj = 0.5)
+  arrows(b, 100 * (m - 1.96 * se), b, 100 * (m + 1.96 * se),
+         angle = 90, code = 3, length = 0.04)
+  text(b, 100 * (m + 1.96 * se) + 5, sprintf("%.2f", 100 * m), cex = 0.75)
+  par(op)
+}
+contrast_pp <- function(v, robust = FALSE) {
+  s <- phonecall[!is.na(phonecall[[v]]), ]
+  f <- as.formula(paste("anyhelp ~", v))
+  if (robust) {
+    m <- lm_robust(f, data = s, se_type = "HC2")
+    c(100 * unname(coef(m)[2]), unname(m$p.value[2]))
+  } else {
+    m <- summary(lm(f, data = s))$coefficients
+    c(100 * m[2, 1], m[2, 4])
+  }
+}
+fit_t2 <- function(v, fem) feols(as.formula(paste("indhelp ~", v, "| bystandervalid + charac.2 + charac.4")),
+                                 cluster = ~uniqueID, data = subset(phonelong, female == fem))
+```
+
+```{r compute, include=FALSE}
+## Extension 1: gender x hijab interaction, progressive message (FEDAI eqs. 9.4-9.5)
+p_women <- unname(pvalue(fit_t2("h2a", 1)))
+LF <- subset(phonelong, !is.na(h2a) & !is.na(indhelp) & !is.na(female) &
+               !is.na(charac.2) & !is.na(charac.4))
+LF$hijab <- LF$h2a
+est <- feols(indhelp ~ hijab * female | bystandervalid + charac.2 + charac.4,
+             cluster = ~uniqueID, data = LF)
+ct <- coeftable(est)
+
+ri_interaction <- function(dat, nsim = NSIM) {
+  Z <- model.matrix(~ factor(bystandervalid) + factor(charac.2) + factor(charac.4), dat)
+  Fstat <- function(h, y) {
+    Xn <- cbind(Z, h, dat$female); Xa <- cbind(Xn, h * dat$female)
+    fn <- lm.fit(Xn, y); fa <- lm.fit(Xa, y)
+    ((sum(fn$residuals^2) - sum(fa$residuals^2)) / (fa$rank - fn$rank)) /
+      (sum(fa$residuals^2) / (length(y) - fa$rank))
+  }
+  F_obs <- Fstat(dat$hijab, dat$indhelp)
+  b <- coef(lm.fit(cbind(Z, dat$hijab, dat$female), dat$indhelp))[ncol(Z) + 1]  # null-model effect, held constant
+  ids <- unique(dat$uniqueID); idx <- match(dat$uniqueID, ids)
+  set.seed(20261220)
+  Fsim <- replicate(nsim, {
+    h <- rbinom(length(ids), 1, 0.5)[idx]   # re-randomize iterations, not bystanders
+    Fstat(h, dat$indhelp + b * (h - dat$hijab))
+  })
+  c(F = unname(F_obs), RI_p = mean(Fsim >= F_obs))
+}
+ri1 <- ri_interaction(LF)
+
+## Extension 2: AfD vote share (EW 2019, district level) x hijab, iteration level
+afd <- read.csv("afd_ew2019_stations.csv", fileEncoding = "UTF-8",
+                colClasses = c(kreis_code = "character"))
+phonecall$afd   <- afd$afd_pct_ew2019[match(phonecall$station1, afd$station1)]
+phonecall$kreis <- afd$kreis_code[match(phonecall$station1, afd$station1)]
+W <- subset(phonecall, !is.na(h2) & region == 1)   # West, hijab vs native
+A <- subset(phonecall, !is.na(h2))                  # all stations, hijab vs native
+W$afd_c <- W$afd - mean(W$afd)
+A$afd_c <- A$afd - mean(A$afd)
+
+ri_afd <- function(dat, nsim = NSIM) {
+  y <- dat$anyhelp; h <- dat$h2; m <- dat$afd_c
+  Fstat <- function(h, y) {
+    Xn <- cbind(1, h, m); Xa <- cbind(Xn, h * m)
+    fn <- lm.fit(Xn, y); fa <- lm.fit(Xa, y)
+    ((sum(fn$residuals^2) - sum(fa$residuals^2)) / (fa$rank - fn$rank)) /
+      (sum(fa$residuals^2) / (length(y) - fa$rank))
+  }
+  d_hat <- coef(lm.fit(cbind(1, h, m, h * m), y))[4]
+  b     <- coef(lm.fit(cbind(1, h, m), y))[2]       # null-model hijab effect, held constant
+  F_obs <- Fstat(h, y)
+  set.seed(20261220)
+  Fsim  <- replicate(nsim, {
+    hs <- rbinom(length(y), 1, 0.5)                 # re-randomize hijab vs native across iterations
+    Fstat(hs, y + b * (hs - h))
+  })
+  c(N = length(y), districts = length(unique(dat$kreis)), d = unname(d_hat),
+    F = F_obs, RI_p = mean(Fsim >= F_obs))
+}
+r2 <- rbind(ri_afd(W), ri_afd(A))
+
+station_table <- function(dat) {
+  out <- do.call(rbind, lapply(split(dat, dat$station1), function(g) data.frame(
+    station = g$station1[1], region = g$region[1], afd = g$afd[1], n = nrow(g),
+    penalty = mean(g$anyhelp[g$h2 == 1]) - mean(g$anyhelp[g$h2 == 0]))))
+  out[order(out$afd), ]
+}
+wcor <- function(t) cov.wt(t[, c("afd", "penalty")], wt = t$n, cor = TRUE)$cor[1, 2]
+st     <- station_table(W)
+st_all <- station_table(A)
+nat    <- aggregate(anyhelp ~ region, data = subset(phonecall, h2 == 0), mean)  # 1 = West, 2 = East
+```
+
+Choi, Donghyun Danny, Mathias Poertner, and Nicholas Sambanis. 2023. "The Hijab Penalty: Feminist Backlash to Muslim Immigrants." *American Journal of Political Science* 67 (2): 291--306.
+
+This paper replicates and extends Choi et al. (2023), who ask whether natives' discrimination against Muslim women depends on natives' perceptions of these women's views on gender roles. In a field experiment in train stations in Germany (July--August 2019), bystanders overhear a woman's phone call and then see her drop a bag of lemons, the outcome of interest being whether any bystander helps. Two features are randomized: the confederate's identity (native German, immigrant without hijab, or immigrant with hijab; no hijab among natives) and the views expressed on the phone (progressive, regressive, or neutral), giving nine conditions (3 × 3) across 1,830 iterations and 3,797 bystanders at 20 stations in 19 cities. Random assignment occurs at the iteration level, but stations were chosen purposively, limiting external validity. Because many scenes were run at each station, the design also assumes no interference between scenes, which the authors address procedurally but do not test.
+
+# Replication
+
+The paper's Figures 4 and 5 and Table 2 are reproduced exactly. I return to Table 2 in Extension 1.
+
+*Figure 4:* Hijab-wearing confederates receive 8.4 pp less help than natives (p = 0.001), while immigrants without a hijab receive similar help to natives (1.6 pp less, p = 0.528).
+
+*Figure 5:* Among hijab-wearing confederates, the progressive message yields 10.5 pp more help than the regressive one (73.23% vs. 62.75%, p = 0.024), whereas the message makes no difference for natives (75.91% vs. 76.14%). Importantly, the paper does not compare either message with the neutral one, so I do. For hijab-wearing confederates, the progressive message increases assistance by 6.3 pp compared with the neutral one (p = 0.166), while the regressive message reduces it by 4.2 pp (p = 0.366). Neither difference is significant, so I cannot tell whether the progressive-regressive effect is a "reward" for progressive views or a "penalty" for regressive ones.
+
+```{r fig1, fig.cap = "Replication of the paper's Figure 4: assistance by confederate identity (95 percent confidence intervals)."}
+d9 <- subset(phonecall, trtype %in% 1:9)
+d9$identity <- factor(ifelse(d9$trtype %in% 7:9, "Native",
+                      ifelse(d9$trtype %in% 4:6, "Immigrant, no hijab", "Immigrant, hijab")),
+                      levels = c("Native", "Immigrant, no hijab", "Immigrant, hijab"))
+bar_ci(d9$anyhelp, d9$identity, c("grey20", "grey55", "grey80"))
+```
+
+```{r fig2, fig.cap = "Replication of the paper's Figure 5: assistance by identity and message (95 percent confidence intervals)."}
+d6 <- subset(phonecall, trtype %in% c(7, 9, 8, 1, 3, 2))
+d6$cell <- factor(d6$trtype, levels = c(7, 9, 8, 1, 3, 2),
+                  labels = c("Native\nprogressive", "Native\nneutral", "Native\nregressive",
+                             "Hijab\nprogressive", "Hijab\nneutral", "Hijab\nregressive"))
+bar_ci(d6$anyhelp, d6$cell, rep(c("grey25", "grey75"), each = 3))
+```
+
+```{r tab1}
+t1 <- rbind(
+  "Hijab vs. native"                      = contrast_pp("h2"),
+  "Immigrant without hijab vs. native"    = contrast_pp("h4"),
+  "Progressive vs. regressive, natives"   = contrast_pp("h6c"),
+  "Progressive vs. regressive, hijab"     = contrast_pp("h6a"),
+  "Progressive vs. neutral, hijab (new)"  = contrast_pp("h5a", robust = TRUE),
+  "Regressive vs. neutral, hijab (new)"   = contrast_pp("h7a", robust = TRUE))
+t1 <- data.frame(Comparison = rownames(t1),
+                 "Difference (pp)" = sprintf("%.1f", t1[, 1]),
+                 "p-value" = sprintf("%.3f", t1[, 2]), check.names = FALSE)
+knitr::kable(t1, row.names = FALSE, booktabs = TRUE, format = "latex", linesep = "",
+             align = c("l", "r", "r"),
+             caption = "Differences in assistance rates (iteration level). Rows marked (new) are not reported in the paper and use HC2 standard errors; the others reproduce the paper's tests.")
+```
+
+```{r tab2}
+specs <- expand.grid(fem = c(1, 0), v = c("h2a", "h2b", "h2c"), stringsAsFactors = FALSE)
+t2 <- do.call(rbind, lapply(seq_len(nrow(specs)), function(i) {
+  m <- fit_t2(specs$v[i], specs$fem[i])
+  data.frame(Message = c(h2a = "Progressive", h2b = "Regressive", h2c = "Neutral")[[specs$v[i]]],
+             Bystanders = ifelse(specs$fem[i] == 1, "Women", "Men"),
+             "Hijab vs. native" = sprintf("%.3f", coef(m)[1]),
+             SE = sprintf("%.3f", se(m)[1]), N = nobs(m), check.names = FALSE)
+}))
+knitr::kable(t2, row.names = FALSE, booktabs = TRUE, format = "latex", linesep = "",
+             align = c("l", "l", "r", "r", "r"),
+             caption = "Replication of the paper's Table 2 (bystander level). Fixed effects for number of bystanders, earphones, and age bracket; standard errors clustered by iteration.")
+```
+
+# Extension 1: Do women and men differ in the hijab penalty?
+
+As we saw in class, testing whether each subgroup's CATE differs from zero, instead of whether CATEs differ from each other, is misleading. But the paper's reading of Table 2 (reproduced above) follows the first approach: under the progressive message, the hijab penalty is significant for men ($-0.156$, p < 0.01) but not for women ($-0.031$, p = `r sprintf("%.2f", p_women)`), and the authors conclude that women respond to the message because their difference in help rates is "no longer distinguishable from zero at conventional levels" (p. 300), while men "are not responsive to the progressive message" (p. 300). Testing women against zero follows their pre-registered hypothesis that women will not discriminate (H5), but a non-significant coefficient is not evidence of no effect, and they never test whether the CATEs differ between men and women.
+
+Following equations 9.4 and 9.5 in FEDAI, I restrict the sample to hijab and native confederates under the progressive message, with $I_i = 1$ for a hijab-wearing confederate and $P_i = 1$ for a woman bystander. The null model, $Y_i = a + bI_i + cP_i + u_i$, imposes the same hijab effect on men and women, while the alternative adds $dI_iP_i$, so $d$ is the interaction term: the difference between the two CATEs. Both include the paper's fixed effects. I compare the models with an F-statistic whose p-value comes from randomization inference (RI), re-randomizing the confederate across iterations (bystanders in a scene share one assignment) under the constant effect implied by the null model.
+
+The estimate is $\hat d = `r sprintf("%.3f", ct["hijab:female", 1])`$ (SE `r sprintf("%.3f", ct["hijab:female", 2])`): the hijab penalty is `r sprintf("%.1f", 100 * ct["hijab:female", 1])` percentage points smaller for women than for men. Because the penalty is negative, the positive interaction pulls women's penalty toward zero: compared with a native confederate, a hijab-wearing confederate is `r sprintf("%.1f", -100 * ct["hijab", 1])` points less likely to be helped by men, but only `r sprintf("%.1f", -100 * (ct["hijab", 1] + ct["hijab:female", 1]))` points less likely to be helped by women. This gap points in the direction the authors expect, but with an RI p-value of `r sprintf("%.3f", ri1["RI_p"])`, it is on the verge of significance: below 0.1 but above the conventional 0.05. Regardless of its statistical significance, this interaction should be interpreted as descriptive rather than causal, given that bystander gender is not randomized.
+
+```{r tab3}
+t3 <- data.frame(
+  Quantity = c("Hijab penalty, men ($b$)", "Hijab penalty, women ($b + d$)",
+               "Difference ($d$)", "SE of $d$ (clustered by iteration)",
+               "F-statistic", "RI p-value", "Bystanders"),
+  Estimate = c(sprintf("%.3f", ct["hijab", 1]),
+               sprintf("%.3f", ct["hijab", 1] + ct["hijab:female", 1]),
+               sprintf("%.3f", ct["hijab:female", 1]),
+               sprintf("%.3f", ct["hijab:female", 2]),
+               sprintf("%.2f", ri1["F"]),
+               sprintf("%.3f", ri1["RI_p"]),
+               nrow(LF)))
+knitr::kable(t3, row.names = FALSE, booktabs = TRUE, format = "latex", linesep = "",
+             escape = FALSE, align = c("l", "r"),
+             caption = paste0("Extension 1: gender difference in the hijab penalty under the progressive message (FEDAI equations 9.4--9.5, paper's fixed effects, ", NSIM, " re-randomizations)."))
+```
+
+# Extension 2: Cooperation versus opinion
+
+The paper infers discrimination from helping behavior, which makes the experiment, in a way, a measurement device: the rate of assistance can be interpreted as another measure of public opinion toward immigrants. Surveys and votes capture attitudes toward an abstract group, while this experiment observes how people act toward a specific person. It is as if bystanders were asked whether they would help an immigrant, but without social desirability bias, which resembles the difference between stated and revealed preferences. Importantly, opinions about an abstract group and actions toward a specific member of that group need not coincide: someone with negative views of immigrants may still help, and someone with neutral or positive views may not.
+
+The question is whether this behavioral measure tracks a more conventional one. Since surveys like the European Social Survey identify only the respondent's state, the best available proxy for local anti-immigrant sentiment is the AfD's vote share in the 2019 European election in each station's district.
+
+For each station, I compute the hijab penalty as in Figure 4 and first observe whether it is correlated with AfD support. I then estimate the 9.4/9.5 model with AfD share as a continuous covariate, where $d$ is the change in the penalty per point of AfD support, with RI as in Extension 1. In the West, the penalty and AfD share are moderately negatively correlated (r = $`r sprintf("%.2f", wcor(st))`$, weighted by iterations), and the interaction confirms this: $\hat d = `r sprintf("%.3f", r2[1, "d"])`$ (p = `r sprintf("%.3f", r2[1, "RI_p"])`), so the penalty increases by about `r sprintf("%.1f", -100 * r2[1, "d"])` pp per point of AfD support. Adding the four eastern stations weakens the relationship (r = $`r sprintf("%.2f", wcor(st_all))`$; $\hat d = `r sprintf("%.3f", r2[2, "d"])`$, p = `r sprintf("%.2f", r2[2, "RI_p"])`). Eastern stations show penalties comparable to many western ones despite much higher AfD support and more help toward natives (`r round(100 * nat$anyhelp[nat$region == 2])`% versus `r round(100 * nat$anyhelp[nat$region == 1])`%). AfD voting may capture different issues across regions. However, these patterns are descriptive, rest on few cities, and the focus on the West was chosen after exploring the data.
+
+```{r tab4}
+t4 <- data.frame(Sample = c("West", "All stations"),
+                 Iterations = r2[, "N"], Districts = r2[, "districts"],
+                 "$\\hat d$" = sprintf("%.4f", r2[, "d"]), F = sprintf("%.2f", r2[, "F"]),
+                 "RI p" = sprintf("%.3f", r2[, "RI_p"]),
+                 "Station r (weighted)" = sprintf("%.2f", c(wcor(st), wcor(st_all))),
+                 check.names = FALSE)
+knitr::kable(t4, row.names = FALSE, booktabs = TRUE, format = "latex", linesep = "", escape = FALSE,
+             caption = paste0("Extension 2: change in the hijab penalty per percentage point of AfD vote share (2019 European election, district level). Iteration-level models with ", NSIM, " re-randomizations; station correlations weighted by number of iterations."))
+```
+
+```{r fig3, fig.cap = "Hijab penalty by station and district AfD vote share. Point size reflects the number of iterations; the line is the fit for western stations (weighted by iterations), drawn over their range of AfD support. The isolated point at -75 is Hannover (7 iterations)."}
+op <- par(mar = c(4.5, 4, 1, 1))
+plot(st_all$afd, 100 * st_all$penalty, cex = sqrt(st_all$n) / 4, pch = 16,
+     col = ifelse(st_all$region == 1, "black", "grey55"),
+     xlab = "AfD vote share, 2019 European election (%)", ylab = "Hijab penalty (pp)")
+abline(h = 0, lty = 2)
+fw <- lm(100 * penalty ~ afd, data = st, weights = n)
+xs <- range(st$afd)
+lines(xs, predict(fw, newdata = data.frame(afd = xs)), lwd = 1.5)
+legend("bottomleft", c("West", "East"), pch = 16, col = c("black", "grey55"), bty = "n")
+par(op)
+```
+
+# Conclusion
+
+The replication was successful and the hijab penalty exists, but the paper's claim about gender differences in the penalty should have been tested further. The hijab penalty correlates with AfD support in the West but not across the East--West divide, suggesting that cooperation and political attitudes are related but distinct.
+
+# References
+
+Choi, Donghyun Danny, Mathias Poertner, and Nicholas Sambanis. 2022. *Native Bias: Overcoming Discrimination against Immigrants.* Princeton, NJ: Princeton University Press.
+
+Choi, Donghyun Danny, Mathias Poertner, and Nicholas Sambanis. 2023. "The Hijab Penalty: Feminist Backlash to Muslim Immigrants." *American Journal of Political Science* 67 (2): 291--306.
+
+Die Bundeswahlleiterin. 2019. *Europawahl 2019: Endgültige Ergebnisse nach Parteien und Gebieten.* Arbeitstabellen, Tabelle 2. Wiesbaden.
+
+Gerber, Alan S., and Donald P. Green. 2012. *Field Experiments: Design, Analysis, and Interpretation* (FEDAI). New York: W. W. Norton.
+
+# Appendix
+
+```{r tabA1}
+ta <- st_all
+ta$station <- sub("Mönchengladbackh", "Mönchengladbach", sub("Osnabruck", "Osnabrück", ta$station))
+ta <- data.frame(Station = ta$station, Region = ifelse(ta$region == 1, "West", "East"),
+                 "AfD share (%)" = sprintf("%.1f", ta$afd), Iterations = ta$n,
+                 "Hijab penalty (pp)" = sprintf("%.1f", 100 * ta$penalty), check.names = FALSE)
+knitr::kable(ta, row.names = FALSE, booktabs = TRUE, format = "latex", linesep = "",
+             align = c("l", "l", "r", "r", "r"),
+             caption = sprintf("Hijab penalty by station (hijab vs. native iterations). Help rate for native confederates: West %.1f percent, East %.1f percent. The paper's 25 cities probably include cities from earlier experiments reported in the authors' book (Choi et al. 2022).",
+                               100 * nat$anyhelp[nat$region == 1], 100 * nat$anyhelp[nat$region == 2]))
+```

@@ -1,0 +1,1000 @@
+x,uniqueID,trtype,ethnicity,religion,attitude
+1,13001,6,Immigrant,No Hijab,Neutral
+2,13002,3,Immigrant,Hijab,Neutral
+3,13003,7,Native,No Hijab,Progressive
+4,13004,9,Native,No Hijab,Neutral
+5,13005,9,Native,No Hijab,Neutral
+6,13006,5,Immigrant,No Hijab,NA
+7,13007,8,Native,No Hijab,NA
+8,13008,9,Native,No Hijab,Neutral
+9,13009,4,Immigrant,No Hijab,Progressive
+10,13010,3,Immigrant,Hijab,Neutral
+11,13011,4,Immigrant,No Hijab,Progressive
+12,13012,1,Immigrant,Hijab,Progressive
+13,13013,9,Native,No Hijab,Neutral
+14,13014,8,Native,No Hijab,NA
+15,13015,9,Native,No Hijab,Neutral
+16,13016,8,Native,No Hijab,NA
+17,13017,5,Immigrant,No Hijab,NA
+18,13018,7,Native,No Hijab,Progressive
+19,13019,9,Native,No Hijab,Neutral
+20,13020,5,Immigrant,No Hijab,NA
+21,13021,9,Native,No Hijab,Neutral
+22,13022,7,Native,No Hijab,Progressive
+23,13023,9,Native,No Hijab,Neutral
+24,13024,7,Native,No Hijab,Progressive
+25,13025,4,Immigrant,No Hijab,Progressive
+26,13026,9,Native,No Hijab,Neutral
+27,13027,7,Native,No Hijab,Progressive
+28,13028,2,Immigrant,Hijab,NA
+29,13029,5,Immigrant,No Hijab,NA
+30,13030,7,Native,No Hijab,Progressive
+31,13031,5,Immigrant,No Hijab,NA
+32,13032,3,Immigrant,Hijab,Neutral
+33,13033,4,Immigrant,No Hijab,Progressive
+34,13034,3,Immigrant,Hijab,Neutral
+35,13035,2,Immigrant,Hijab,NA
+36,13036,9,Native,No Hijab,Neutral
+37,13037,5,Immigrant,No Hijab,NA
+38,13038,4,Immigrant,No Hijab,Progressive
+39,13039,8,Native,No Hijab,NA
+40,13040,1,Immigrant,Hijab,Progressive
+41,13041,5,Immigrant,No Hijab,NA
+42,13042,8,Native,No Hijab,NA
+43,13043,4,Immigrant,No Hijab,Progressive
+44,13044,4,Immigrant,No Hijab,Progressive
+45,13045,8,Native,No Hijab,NA
+46,13046,2,Immigrant,Hijab,NA
+47,13047,7,Native,No Hijab,Progressive
+48,13048,6,Immigrant,No Hijab,Neutral
+49,13049,2,Immigrant,Hijab,NA
+50,13050,7,Native,No Hijab,Progressive
+51,13051,7,Native,No Hijab,Progressive
+52,13052,4,Immigrant,No Hijab,Progressive
+53,13053,6,Immigrant,No Hijab,Neutral
+54,13054,9,Native,No Hijab,Neutral
+55,13055,3,Immigrant,Hijab,Neutral
+56,13056,7,Native,No Hijab,Progressive
+57,13057,8,Native,No Hijab,NA
+58,13058,1,Immigrant,Hijab,Progressive
+59,13059,3,Immigrant,Hijab,Neutral
+60,13060,2,Immigrant,Hijab,NA
+61,13061,2,Immigrant,Hijab,NA
+62,13062,9,Native,No Hijab,Neutral
+63,13063,4,Immigrant,No Hijab,Progressive
+64,13064,8,Native,No Hijab,NA
+65,13065,1,Immigrant,Hijab,Progressive
+66,13066,9,Native,No Hijab,Neutral
+67,13067,5,Immigrant,No Hijab,NA
+68,13068,9,Native,No Hijab,Neutral
+69,13069,6,Immigrant,No Hijab,Neutral
+70,13070,9,Native,No Hijab,Neutral
+71,13071,5,Immigrant,No Hijab,NA
+72,13072,4,Immigrant,No Hijab,Progressive
+73,13073,1,Immigrant,Hijab,Progressive
+74,13074,4,Immigrant,No Hijab,Progressive
+75,13075,4,Immigrant,No Hijab,Progressive
+76,13076,9,Native,No Hijab,Neutral
+77,13077,6,Immigrant,No Hijab,Neutral
+78,13078,3,Immigrant,Hijab,Neutral
+79,13079,7,Native,No Hijab,Progressive
+80,13080,1,Immigrant,Hijab,Progressive
+81,13081,6,Immigrant,No Hijab,Neutral
+82,13082,2,Immigrant,Hijab,NA
+83,13083,9,Native,No Hijab,Neutral
+84,13084,5,Immigrant,No Hijab,NA
+85,13085,4,Immigrant,No Hijab,Progressive
+86,13086,1,Immigrant,Hijab,Progressive
+87,13087,3,Immigrant,Hijab,Neutral
+88,13088,4,Immigrant,No Hijab,Progressive
+89,13089,8,Native,No Hijab,NA
+90,13090,1,Immigrant,Hijab,Progressive
+91,13091,8,Native,No Hijab,NA
+92,13092,7,Native,No Hijab,Progressive
+93,13093,9,Native,No Hijab,Neutral
+94,13094,5,Immigrant,No Hijab,NA
+95,13095,7,Native,No Hijab,Progressive
+96,13096,7,Native,No Hijab,Progressive
+97,13097,1,Immigrant,Hijab,Progressive
+98,13098,8,Native,No Hijab,NA
+99,13099,1,Immigrant,Hijab,Progressive
+100,13100,6,Immigrant,No Hijab,Neutral
+101,13101,8,Native,No Hijab,NA
+102,13102,5,Immigrant,No Hijab,NA
+103,13103,3,Immigrant,Hijab,Neutral
+104,13104,6,Immigrant,No Hijab,Neutral
+105,13105,7,Native,No Hijab,Progressive
+106,13106,7,Native,No Hijab,Progressive
+107,13107,1,Immigrant,Hijab,Progressive
+108,13108,8,Native,No Hijab,NA
+109,13109,7,Native,No Hijab,Progressive
+110,13110,4,Immigrant,No Hijab,Progressive
+111,13111,4,Immigrant,No Hijab,Progressive
+112,13112,3,Immigrant,Hijab,Neutral
+113,13113,6,Immigrant,No Hijab,Neutral
+114,13114,5,Immigrant,No Hijab,NA
+115,13115,6,Immigrant,No Hijab,Neutral
+116,13116,7,Native,No Hijab,Progressive
+117,13117,7,Native,No Hijab,Progressive
+118,13118,7,Native,No Hijab,Progressive
+119,13119,9,Native,No Hijab,Neutral
+120,13120,3,Immigrant,Hijab,Neutral
+121,13121,2,Immigrant,Hijab,NA
+122,13122,1,Immigrant,Hijab,Progressive
+123,13123,8,Native,No Hijab,NA
+124,13124,6,Immigrant,No Hijab,Neutral
+125,13125,9,Native,No Hijab,Neutral
+126,13126,8,Native,No Hijab,NA
+127,13127,6,Immigrant,No Hijab,Neutral
+128,13128,4,Immigrant,No Hijab,Progressive
+129,13129,8,Native,No Hijab,NA
+130,13130,7,Native,No Hijab,Progressive
+131,13131,2,Immigrant,Hijab,NA
+132,13132,2,Immigrant,Hijab,NA
+133,13133,6,Immigrant,No Hijab,Neutral
+134,13134,3,Immigrant,Hijab,Neutral
+135,13135,4,Immigrant,No Hijab,Progressive
+136,13136,3,Immigrant,Hijab,Neutral
+137,13137,9,Native,No Hijab,Neutral
+138,13138,2,Immigrant,Hijab,NA
+139,13139,6,Immigrant,No Hijab,Neutral
+140,13140,5,Immigrant,No Hijab,NA
+141,13141,9,Native,No Hijab,Neutral
+142,13142,5,Immigrant,No Hijab,NA
+143,13143,2,Immigrant,Hijab,NA
+144,13144,8,Native,No Hijab,NA
+145,13145,7,Native,No Hijab,Progressive
+146,13146,8,Native,No Hijab,NA
+147,13147,3,Immigrant,Hijab,Neutral
+148,13148,9,Native,No Hijab,Neutral
+149,13149,6,Immigrant,No Hijab,Neutral
+150,13150,4,Immigrant,No Hijab,Progressive
+151,13151,2,Immigrant,Hijab,NA
+152,13152,3,Immigrant,Hijab,Neutral
+153,13153,7,Native,No Hijab,Progressive
+154,13154,8,Native,No Hijab,NA
+155,13155,1,Immigrant,Hijab,Progressive
+156,13156,6,Immigrant,No Hijab,Neutral
+157,13157,7,Native,No Hijab,Progressive
+158,13158,2,Immigrant,Hijab,NA
+159,13159,6,Immigrant,No Hijab,Neutral
+160,13160,5,Immigrant,No Hijab,NA
+161,13161,5,Immigrant,No Hijab,NA
+162,13162,1,Immigrant,Hijab,Progressive
+163,13163,3,Immigrant,Hijab,Neutral
+164,13164,7,Native,No Hijab,Progressive
+165,13165,8,Native,No Hijab,NA
+166,13166,6,Immigrant,No Hijab,Neutral
+167,13167,5,Immigrant,No Hijab,NA
+168,13168,4,Immigrant,No Hijab,Progressive
+169,13169,9,Native,No Hijab,Neutral
+170,13170,1,Immigrant,Hijab,Progressive
+171,13171,6,Immigrant,No Hijab,Neutral
+172,13172,6,Immigrant,No Hijab,Neutral
+173,13173,3,Immigrant,Hijab,Neutral
+174,13174,9,Native,No Hijab,Neutral
+175,13175,8,Native,No Hijab,NA
+176,13176,5,Immigrant,No Hijab,NA
+177,13177,4,Immigrant,No Hijab,Progressive
+178,13178,3,Immigrant,Hijab,Neutral
+179,13179,5,Immigrant,No Hijab,NA
+180,13180,6,Immigrant,No Hijab,Neutral
+181,13181,8,Native,No Hijab,NA
+182,13182,3,Immigrant,Hijab,Neutral
+183,13183,8,Native,No Hijab,NA
+184,13184,2,Immigrant,Hijab,NA
+185,13185,3,Immigrant,Hijab,Neutral
+186,13186,5,Immigrant,No Hijab,NA
+187,13187,7,Native,No Hijab,Progressive
+188,13188,2,Immigrant,Hijab,NA
+189,13189,8,Native,No Hijab,NA
+190,13190,8,Native,No Hijab,NA
+191,13191,6,Immigrant,No Hijab,Neutral
+192,13192,9,Native,No Hijab,Neutral
+193,13193,8,Native,No Hijab,NA
+194,13194,4,Immigrant,No Hijab,Progressive
+195,13195,9,Native,No Hijab,Neutral
+196,13196,6,Immigrant,No Hijab,Neutral
+197,13197,4,Immigrant,No Hijab,Progressive
+198,13198,2,Immigrant,Hijab,NA
+199,13199,3,Immigrant,Hijab,Neutral
+200,13200,4,Immigrant,No Hijab,Progressive
+201,13201,4,Immigrant,No Hijab,Progressive
+202,13202,9,Native,No Hijab,Neutral
+203,13203,2,Immigrant,Hijab,NA
+204,13204,7,Native,No Hijab,Progressive
+205,13205,1,Immigrant,Hijab,Progressive
+206,13206,3,Immigrant,Hijab,Neutral
+207,13207,2,Immigrant,Hijab,NA
+208,13208,3,Immigrant,Hijab,Neutral
+209,13209,2,Immigrant,Hijab,NA
+210,13210,4,Immigrant,No Hijab,Progressive
+211,13211,9,Native,No Hijab,Neutral
+212,13212,6,Immigrant,No Hijab,Neutral
+213,13213,1,Immigrant,Hijab,Progressive
+214,13214,4,Immigrant,No Hijab,Progressive
+215,13215,3,Immigrant,Hijab,Neutral
+216,13216,1,Immigrant,Hijab,Progressive
+217,13217,9,Native,No Hijab,Neutral
+218,13218,8,Native,No Hijab,NA
+219,13219,8,Native,No Hijab,NA
+220,13220,1,Immigrant,Hijab,Progressive
+221,13221,7,Native,No Hijab,Progressive
+222,13222,1,Immigrant,Hijab,Progressive
+223,13223,9,Native,No Hijab,Neutral
+224,13224,9,Native,No Hijab,Neutral
+225,13225,9,Native,No Hijab,Neutral
+226,13226,8,Native,No Hijab,NA
+227,13227,5,Immigrant,No Hijab,NA
+228,13228,3,Immigrant,Hijab,Neutral
+229,13229,9,Native,No Hijab,Neutral
+230,13230,9,Native,No Hijab,Neutral
+231,13231,6,Immigrant,No Hijab,Neutral
+232,13232,6,Immigrant,No Hijab,Neutral
+233,13233,7,Native,No Hijab,Progressive
+234,13234,1,Immigrant,Hijab,Progressive
+235,13235,4,Immigrant,No Hijab,Progressive
+236,13236,1,Immigrant,Hijab,Progressive
+237,13237,1,Immigrant,Hijab,Progressive
+238,13238,9,Native,No Hijab,Neutral
+239,13239,1,Immigrant,Hijab,Progressive
+240,13240,8,Native,No Hijab,NA
+241,13241,8,Native,No Hijab,NA
+242,13242,1,Immigrant,Hijab,Progressive
+243,13243,7,Native,No Hijab,Progressive
+244,13244,2,Immigrant,Hijab,NA
+245,13245,1,Immigrant,Hijab,Progressive
+246,13246,1,Immigrant,Hijab,Progressive
+247,13247,9,Native,No Hijab,Neutral
+248,13248,4,Immigrant,No Hijab,Progressive
+249,13249,4,Immigrant,No Hijab,Progressive
+250,13250,2,Immigrant,Hijab,NA
+251,13251,4,Immigrant,No Hijab,Progressive
+252,13252,8,Native,No Hijab,NA
+253,13253,3,Immigrant,Hijab,Neutral
+254,13254,4,Immigrant,No Hijab,Progressive
+255,13255,4,Immigrant,No Hijab,Progressive
+256,13256,5,Immigrant,No Hijab,NA
+257,13257,6,Immigrant,No Hijab,Neutral
+258,13258,3,Immigrant,Hijab,Neutral
+259,13259,7,Native,No Hijab,Progressive
+260,13260,6,Immigrant,No Hijab,Neutral
+261,13261,9,Native,No Hijab,Neutral
+262,13262,1,Immigrant,Hijab,Progressive
+263,13263,4,Immigrant,No Hijab,Progressive
+264,13264,9,Native,No Hijab,Neutral
+265,13265,3,Immigrant,Hijab,Neutral
+266,13266,2,Immigrant,Hijab,NA
+267,13267,4,Immigrant,No Hijab,Progressive
+268,13268,4,Immigrant,No Hijab,Progressive
+269,13269,4,Immigrant,No Hijab,Progressive
+270,13270,8,Native,No Hijab,NA
+271,13271,3,Immigrant,Hijab,Neutral
+272,13272,5,Immigrant,No Hijab,NA
+273,13273,3,Immigrant,Hijab,Neutral
+274,13274,7,Native,No Hijab,Progressive
+275,13275,4,Immigrant,No Hijab,Progressive
+276,13276,1,Immigrant,Hijab,Progressive
+277,13277,3,Immigrant,Hijab,Neutral
+278,13278,9,Native,No Hijab,Neutral
+279,13279,7,Native,No Hijab,Progressive
+280,13280,3,Immigrant,Hijab,Neutral
+281,13281,7,Native,No Hijab,Progressive
+282,13282,7,Native,No Hijab,Progressive
+283,13283,1,Immigrant,Hijab,Progressive
+284,13284,3,Immigrant,Hijab,Neutral
+285,13285,2,Immigrant,Hijab,NA
+286,13286,6,Immigrant,No Hijab,Neutral
+287,13287,4,Immigrant,No Hijab,Progressive
+288,13288,3,Immigrant,Hijab,Neutral
+289,13289,2,Immigrant,Hijab,NA
+290,13290,4,Immigrant,No Hijab,Progressive
+291,13291,8,Native,No Hijab,NA
+292,13292,6,Immigrant,No Hijab,Neutral
+293,13293,7,Native,No Hijab,Progressive
+294,13294,7,Native,No Hijab,Progressive
+295,13295,7,Native,No Hijab,Progressive
+296,13296,9,Native,No Hijab,Neutral
+297,13297,6,Immigrant,No Hijab,Neutral
+298,13298,6,Immigrant,No Hijab,Neutral
+299,13299,1,Immigrant,Hijab,Progressive
+300,13300,7,Native,No Hijab,Progressive
+301,13301,4,Immigrant,No Hijab,Progressive
+302,13302,3,Immigrant,Hijab,Neutral
+303,13303,2,Immigrant,Hijab,NA
+304,13304,8,Native,No Hijab,NA
+305,13305,4,Immigrant,No Hijab,Progressive
+306,13306,8,Native,No Hijab,NA
+307,13307,3,Immigrant,Hijab,Neutral
+308,13308,7,Native,No Hijab,Progressive
+309,13309,5,Immigrant,No Hijab,NA
+310,13310,8,Native,No Hijab,NA
+311,13311,9,Native,No Hijab,Neutral
+312,13312,6,Immigrant,No Hijab,Neutral
+313,13313,4,Immigrant,No Hijab,Progressive
+314,13314,6,Immigrant,No Hijab,Neutral
+315,13315,9,Native,No Hijab,Neutral
+316,13316,4,Immigrant,No Hijab,Progressive
+317,13317,7,Native,No Hijab,Progressive
+318,13318,1,Immigrant,Hijab,Progressive
+319,13319,5,Immigrant,No Hijab,NA
+320,13320,9,Native,No Hijab,Neutral
+321,13321,2,Immigrant,Hijab,NA
+322,13322,2,Immigrant,Hijab,NA
+323,13323,8,Native,No Hijab,NA
+324,13324,6,Immigrant,No Hijab,Neutral
+325,13325,5,Immigrant,No Hijab,NA
+326,13326,6,Immigrant,No Hijab,Neutral
+327,13327,9,Native,No Hijab,Neutral
+328,13328,9,Native,No Hijab,Neutral
+329,13329,8,Native,No Hijab,NA
+330,13330,6,Immigrant,No Hijab,Neutral
+331,13331,3,Immigrant,Hijab,Neutral
+332,13332,3,Immigrant,Hijab,Neutral
+333,13333,2,Immigrant,Hijab,NA
+334,13334,1,Immigrant,Hijab,Progressive
+335,13335,6,Immigrant,No Hijab,Neutral
+336,13336,5,Immigrant,No Hijab,NA
+337,13337,9,Native,No Hijab,Neutral
+338,13338,5,Immigrant,No Hijab,NA
+339,13339,9,Native,No Hijab,Neutral
+340,13340,9,Native,No Hijab,Neutral
+341,13341,1,Immigrant,Hijab,Progressive
+342,13342,9,Native,No Hijab,Neutral
+343,13343,5,Immigrant,No Hijab,NA
+344,13344,6,Immigrant,No Hijab,Neutral
+345,13345,3,Immigrant,Hijab,Neutral
+346,13346,3,Immigrant,Hijab,Neutral
+347,13347,6,Immigrant,No Hijab,Neutral
+348,13348,9,Native,No Hijab,Neutral
+349,13349,2,Immigrant,Hijab,NA
+350,13350,8,Native,No Hijab,NA
+351,13351,1,Immigrant,Hijab,Progressive
+352,13352,1,Immigrant,Hijab,Progressive
+353,13353,4,Immigrant,No Hijab,Progressive
+354,13354,9,Native,No Hijab,Neutral
+355,13355,2,Immigrant,Hijab,NA
+356,13356,9,Native,No Hijab,Neutral
+357,13357,6,Immigrant,No Hijab,Neutral
+358,13358,7,Native,No Hijab,Progressive
+359,13359,9,Native,No Hijab,Neutral
+360,13360,7,Native,No Hijab,Progressive
+361,13361,5,Immigrant,No Hijab,NA
+362,13362,9,Native,No Hijab,Neutral
+363,13363,5,Immigrant,No Hijab,NA
+364,13364,2,Immigrant,Hijab,NA
+365,13365,9,Native,No Hijab,Neutral
+366,13366,5,Immigrant,No Hijab,NA
+367,13367,6,Immigrant,No Hijab,Neutral
+368,13368,3,Immigrant,Hijab,Neutral
+369,13369,6,Immigrant,No Hijab,Neutral
+370,13370,1,Immigrant,Hijab,Progressive
+371,13371,8,Native,No Hijab,NA
+372,13372,5,Immigrant,No Hijab,NA
+373,13373,1,Immigrant,Hijab,Progressive
+374,13374,2,Immigrant,Hijab,NA
+375,13375,2,Immigrant,Hijab,NA
+376,13376,2,Immigrant,Hijab,NA
+377,13377,2,Immigrant,Hijab,NA
+378,13378,6,Immigrant,No Hijab,Neutral
+379,13379,4,Immigrant,No Hijab,Progressive
+380,13380,5,Immigrant,No Hijab,NA
+381,13381,8,Native,No Hijab,NA
+382,13382,1,Immigrant,Hijab,Progressive
+383,13383,7,Native,No Hijab,Progressive
+384,13384,3,Immigrant,Hijab,Neutral
+385,13385,2,Immigrant,Hijab,NA
+386,13386,4,Immigrant,No Hijab,Progressive
+387,13387,9,Native,No Hijab,Neutral
+388,13388,7,Native,No Hijab,Progressive
+389,13389,7,Native,No Hijab,Progressive
+390,13390,1,Immigrant,Hijab,Progressive
+391,13391,6,Immigrant,No Hijab,Neutral
+392,13392,5,Immigrant,No Hijab,NA
+393,13393,9,Native,No Hijab,Neutral
+394,13394,3,Immigrant,Hijab,Neutral
+395,13395,6,Immigrant,No Hijab,Neutral
+396,13396,4,Immigrant,No Hijab,Progressive
+397,13397,4,Immigrant,No Hijab,Progressive
+398,13398,5,Immigrant,No Hijab,NA
+399,13399,6,Immigrant,No Hijab,Neutral
+400,13400,4,Immigrant,No Hijab,Progressive
+401,13401,4,Immigrant,No Hijab,Progressive
+402,13402,8,Native,No Hijab,NA
+403,13403,4,Immigrant,No Hijab,Progressive
+404,13404,9,Native,No Hijab,Neutral
+405,13405,5,Immigrant,No Hijab,NA
+406,13406,9,Native,No Hijab,Neutral
+407,13407,3,Immigrant,Hijab,Neutral
+408,13408,5,Immigrant,No Hijab,NA
+409,13409,5,Immigrant,No Hijab,NA
+410,13410,8,Native,No Hijab,NA
+411,13411,2,Immigrant,Hijab,NA
+412,13412,6,Immigrant,No Hijab,Neutral
+413,13413,7,Native,No Hijab,Progressive
+414,13414,9,Native,No Hijab,Neutral
+415,13415,4,Immigrant,No Hijab,Progressive
+416,13416,4,Immigrant,No Hijab,Progressive
+417,13417,1,Immigrant,Hijab,Progressive
+418,13418,7,Native,No Hijab,Progressive
+419,13419,1,Immigrant,Hijab,Progressive
+420,13420,2,Immigrant,Hijab,NA
+421,13421,5,Immigrant,No Hijab,NA
+422,13422,9,Native,No Hijab,Neutral
+423,13423,2,Immigrant,Hijab,NA
+424,13424,1,Immigrant,Hijab,Progressive
+425,13425,3,Immigrant,Hijab,Neutral
+426,13426,9,Native,No Hijab,Neutral
+427,13427,7,Native,No Hijab,Progressive
+428,13428,8,Native,No Hijab,NA
+429,13429,3,Immigrant,Hijab,Neutral
+430,13430,1,Immigrant,Hijab,Progressive
+431,13431,8,Native,No Hijab,NA
+432,13432,8,Native,No Hijab,NA
+433,13433,9,Native,No Hijab,Neutral
+434,13434,7,Native,No Hijab,Progressive
+435,13435,9,Native,No Hijab,Neutral
+436,13436,4,Immigrant,No Hijab,Progressive
+437,13437,4,Immigrant,No Hijab,Progressive
+438,13438,3,Immigrant,Hijab,Neutral
+439,13439,2,Immigrant,Hijab,NA
+440,13440,8,Native,No Hijab,NA
+441,13441,6,Immigrant,No Hijab,Neutral
+442,13442,2,Immigrant,Hijab,NA
+443,13443,9,Native,No Hijab,Neutral
+444,13444,7,Native,No Hijab,Progressive
+445,13445,5,Immigrant,No Hijab,NA
+446,13446,2,Immigrant,Hijab,NA
+447,13447,3,Immigrant,Hijab,Neutral
+448,13448,2,Immigrant,Hijab,NA
+449,13449,5,Immigrant,No Hijab,NA
+450,13450,5,Immigrant,No Hijab,NA
+451,13451,7,Native,No Hijab,Progressive
+452,13452,1,Immigrant,Hijab,Progressive
+453,13453,6,Immigrant,No Hijab,Neutral
+454,13454,8,Native,No Hijab,NA
+455,13455,6,Immigrant,No Hijab,Neutral
+456,13456,3,Immigrant,Hijab,Neutral
+457,13457,9,Native,No Hijab,Neutral
+458,13458,8,Native,No Hijab,NA
+459,13459,6,Immigrant,No Hijab,Neutral
+460,13460,9,Native,No Hijab,Neutral
+461,13461,4,Immigrant,No Hijab,Progressive
+462,13462,3,Immigrant,Hijab,Neutral
+463,13463,1,Immigrant,Hijab,Progressive
+464,13464,2,Immigrant,Hijab,NA
+465,13465,8,Native,No Hijab,NA
+466,13466,9,Native,No Hijab,Neutral
+467,13467,8,Native,No Hijab,NA
+468,13468,3,Immigrant,Hijab,Neutral
+469,13469,4,Immigrant,No Hijab,Progressive
+470,13470,9,Native,No Hijab,Neutral
+471,13471,8,Native,No Hijab,NA
+472,13472,6,Immigrant,No Hijab,Neutral
+473,13473,9,Native,No Hijab,Neutral
+474,13474,3,Immigrant,Hijab,Neutral
+475,13475,6,Immigrant,No Hijab,Neutral
+476,13476,9,Native,No Hijab,Neutral
+477,13477,3,Immigrant,Hijab,Neutral
+478,13478,7,Native,No Hijab,Progressive
+479,13479,1,Immigrant,Hijab,Progressive
+480,13480,2,Immigrant,Hijab,NA
+481,13481,5,Immigrant,No Hijab,NA
+482,13482,7,Native,No Hijab,Progressive
+483,13483,7,Native,No Hijab,Progressive
+484,13484,3,Immigrant,Hijab,Neutral
+485,13485,2,Immigrant,Hijab,NA
+486,13486,4,Immigrant,No Hijab,Progressive
+487,13487,9,Native,No Hijab,Neutral
+488,13488,5,Immigrant,No Hijab,NA
+489,13489,3,Immigrant,Hijab,Neutral
+490,13490,1,Immigrant,Hijab,Progressive
+491,13491,9,Native,No Hijab,Neutral
+492,13492,7,Native,No Hijab,Progressive
+493,13493,4,Immigrant,No Hijab,Progressive
+494,13494,6,Immigrant,No Hijab,Neutral
+495,13495,2,Immigrant,Hijab,NA
+496,13496,8,Native,No Hijab,NA
+497,13497,1,Immigrant,Hijab,Progressive
+498,13498,3,Immigrant,Hijab,Neutral
+499,13499,4,Immigrant,No Hijab,Progressive
+500,13500,1,Immigrant,Hijab,Progressive
+501,13501,9,Native,No Hijab,Neutral
+502,13502,1,Immigrant,Hijab,Progressive
+503,13503,8,Native,No Hijab,NA
+504,13504,6,Immigrant,No Hijab,Neutral
+505,13505,1,Immigrant,Hijab,Progressive
+506,13506,3,Immigrant,Hijab,Neutral
+507,13507,7,Native,No Hijab,Progressive
+508,13508,2,Immigrant,Hijab,NA
+509,13509,4,Immigrant,No Hijab,Progressive
+510,13510,6,Immigrant,No Hijab,Neutral
+511,13511,7,Native,No Hijab,Progressive
+512,13512,2,Immigrant,Hijab,NA
+513,13513,5,Immigrant,No Hijab,NA
+514,13514,7,Native,No Hijab,Progressive
+515,13515,9,Native,No Hijab,Neutral
+516,13516,9,Native,No Hijab,Neutral
+517,13517,1,Immigrant,Hijab,Progressive
+518,13518,6,Immigrant,No Hijab,Neutral
+519,13519,1,Immigrant,Hijab,Progressive
+520,13520,9,Native,No Hijab,Neutral
+521,13521,7,Native,No Hijab,Progressive
+522,13522,5,Immigrant,No Hijab,NA
+523,13523,7,Native,No Hijab,Progressive
+524,13524,2,Immigrant,Hijab,NA
+525,13525,4,Immigrant,No Hijab,Progressive
+526,13526,5,Immigrant,No Hijab,NA
+527,13527,5,Immigrant,No Hijab,NA
+528,13528,7,Native,No Hijab,Progressive
+529,13529,4,Immigrant,No Hijab,Progressive
+530,13530,2,Immigrant,Hijab,NA
+531,13531,5,Immigrant,No Hijab,NA
+532,13532,9,Native,No Hijab,Neutral
+533,13533,7,Native,No Hijab,Progressive
+534,13534,1,Immigrant,Hijab,Progressive
+535,13535,7,Native,No Hijab,Progressive
+536,13536,8,Native,No Hijab,NA
+537,13537,5,Immigrant,No Hijab,NA
+538,13538,7,Native,No Hijab,Progressive
+539,13539,4,Immigrant,No Hijab,Progressive
+540,13540,6,Immigrant,No Hijab,Neutral
+541,13541,8,Native,No Hijab,NA
+542,13542,9,Native,No Hijab,Neutral
+543,13543,9,Native,No Hijab,Neutral
+544,13544,2,Immigrant,Hijab,NA
+545,13545,6,Immigrant,No Hijab,Neutral
+546,13546,6,Immigrant,No Hijab,Neutral
+547,13547,9,Native,No Hijab,Neutral
+548,13548,5,Immigrant,No Hijab,NA
+549,13549,6,Immigrant,No Hijab,Neutral
+550,13550,5,Immigrant,No Hijab,NA
+551,13551,3,Immigrant,Hijab,Neutral
+552,13552,7,Native,No Hijab,Progressive
+553,13553,4,Immigrant,No Hijab,Progressive
+554,13554,4,Immigrant,No Hijab,Progressive
+555,13555,3,Immigrant,Hijab,Neutral
+556,13556,3,Immigrant,Hijab,Neutral
+557,13557,8,Native,No Hijab,NA
+558,13558,4,Immigrant,No Hijab,Progressive
+559,13559,6,Immigrant,No Hijab,Neutral
+560,13560,9,Native,No Hijab,Neutral
+561,13561,2,Immigrant,Hijab,NA
+562,13562,7,Native,No Hijab,Progressive
+563,13563,8,Native,No Hijab,NA
+564,13564,3,Immigrant,Hijab,Neutral
+565,13565,1,Immigrant,Hijab,Progressive
+566,13566,7,Native,No Hijab,Progressive
+567,13567,7,Native,No Hijab,Progressive
+568,13568,6,Immigrant,No Hijab,Neutral
+569,13569,2,Immigrant,Hijab,NA
+570,13570,2,Immigrant,Hijab,NA
+571,13571,3,Immigrant,Hijab,Neutral
+572,13572,7,Native,No Hijab,Progressive
+573,13573,7,Native,No Hijab,Progressive
+574,13574,7,Native,No Hijab,Progressive
+575,13575,1,Immigrant,Hijab,Progressive
+576,13576,1,Immigrant,Hijab,Progressive
+577,13577,9,Native,No Hijab,Neutral
+578,13578,2,Immigrant,Hijab,NA
+579,13579,7,Native,No Hijab,Progressive
+580,13580,4,Immigrant,No Hijab,Progressive
+581,13581,7,Native,No Hijab,Progressive
+582,13582,5,Immigrant,No Hijab,NA
+583,13583,1,Immigrant,Hijab,Progressive
+584,13584,9,Native,No Hijab,Neutral
+585,13585,7,Native,No Hijab,Progressive
+586,13586,6,Immigrant,No Hijab,Neutral
+587,13587,9,Native,No Hijab,Neutral
+588,13588,7,Native,No Hijab,Progressive
+589,13589,1,Immigrant,Hijab,Progressive
+590,13590,8,Native,No Hijab,NA
+591,13591,9,Native,No Hijab,Neutral
+592,13592,2,Immigrant,Hijab,NA
+593,13593,5,Immigrant,No Hijab,NA
+594,13594,6,Immigrant,No Hijab,Neutral
+595,13595,1,Immigrant,Hijab,Progressive
+596,13596,9,Native,No Hijab,Neutral
+597,13597,3,Immigrant,Hijab,Neutral
+598,13598,4,Immigrant,No Hijab,Progressive
+599,13599,9,Native,No Hijab,Neutral
+600,13600,9,Native,No Hijab,Neutral
+601,13601,3,Immigrant,Hijab,Neutral
+602,13602,4,Immigrant,No Hijab,Progressive
+603,13603,8,Native,No Hijab,NA
+604,13604,2,Immigrant,Hijab,NA
+605,13605,4,Immigrant,No Hijab,Progressive
+606,13606,1,Immigrant,Hijab,Progressive
+607,13607,9,Native,No Hijab,Neutral
+608,13608,4,Immigrant,No Hijab,Progressive
+609,13609,6,Immigrant,No Hijab,Neutral
+610,13610,6,Immigrant,No Hijab,Neutral
+611,13611,5,Immigrant,No Hijab,NA
+612,13612,3,Immigrant,Hijab,Neutral
+613,13613,9,Native,No Hijab,Neutral
+614,13614,7,Native,No Hijab,Progressive
+615,13615,4,Immigrant,No Hijab,Progressive
+616,13616,8,Native,No Hijab,NA
+617,13617,3,Immigrant,Hijab,Neutral
+618,13618,8,Native,No Hijab,NA
+619,13619,2,Immigrant,Hijab,NA
+620,13620,9,Native,No Hijab,Neutral
+621,13621,4,Immigrant,No Hijab,Progressive
+622,13622,9,Native,No Hijab,Neutral
+623,13623,1,Immigrant,Hijab,Progressive
+624,13624,8,Native,No Hijab,NA
+625,13625,3,Immigrant,Hijab,Neutral
+626,13626,7,Native,No Hijab,Progressive
+627,13627,3,Immigrant,Hijab,Neutral
+628,13628,1,Immigrant,Hijab,Progressive
+629,13629,1,Immigrant,Hijab,Progressive
+630,13630,9,Native,No Hijab,Neutral
+631,13631,8,Native,No Hijab,NA
+632,13632,5,Immigrant,No Hijab,NA
+633,13633,9,Native,No Hijab,Neutral
+634,13634,7,Native,No Hijab,Progressive
+635,13635,4,Immigrant,No Hijab,Progressive
+636,13636,9,Native,No Hijab,Neutral
+637,13637,8,Native,No Hijab,NA
+638,13638,4,Immigrant,No Hijab,Progressive
+639,13639,6,Immigrant,No Hijab,Neutral
+640,13640,4,Immigrant,No Hijab,Progressive
+641,13641,2,Immigrant,Hijab,NA
+642,13642,1,Immigrant,Hijab,Progressive
+643,13643,5,Immigrant,No Hijab,NA
+644,13644,2,Immigrant,Hijab,NA
+645,13645,2,Immigrant,Hijab,NA
+646,13646,6,Immigrant,No Hijab,Neutral
+647,13647,9,Native,No Hijab,Neutral
+648,13648,7,Native,No Hijab,Progressive
+649,13649,7,Native,No Hijab,Progressive
+650,13650,1,Immigrant,Hijab,Progressive
+651,13651,5,Immigrant,No Hijab,NA
+652,13652,8,Native,No Hijab,NA
+653,13653,7,Native,No Hijab,Progressive
+654,13654,3,Immigrant,Hijab,Neutral
+655,13655,4,Immigrant,No Hijab,Progressive
+656,13656,7,Native,No Hijab,Progressive
+657,13657,4,Immigrant,No Hijab,Progressive
+658,13658,5,Immigrant,No Hijab,NA
+659,13659,1,Immigrant,Hijab,Progressive
+660,13660,6,Immigrant,No Hijab,Neutral
+661,13661,2,Immigrant,Hijab,NA
+662,13662,9,Native,No Hijab,Neutral
+663,13663,5,Immigrant,No Hijab,NA
+664,13664,7,Native,No Hijab,Progressive
+665,13665,7,Native,No Hijab,Progressive
+666,13666,1,Immigrant,Hijab,Progressive
+667,13667,7,Native,No Hijab,Progressive
+668,13668,5,Immigrant,No Hijab,NA
+669,13669,3,Immigrant,Hijab,Neutral
+670,13670,7,Native,No Hijab,Progressive
+671,13671,9,Native,No Hijab,Neutral
+672,13672,1,Immigrant,Hijab,Progressive
+673,13673,8,Native,No Hijab,NA
+674,13674,1,Immigrant,Hijab,Progressive
+675,13675,6,Immigrant,No Hijab,Neutral
+676,13676,9,Native,No Hijab,Neutral
+677,13677,3,Immigrant,Hijab,Neutral
+678,13678,9,Native,No Hijab,Neutral
+679,13679,3,Immigrant,Hijab,Neutral
+680,13680,1,Immigrant,Hijab,Progressive
+681,13681,5,Immigrant,No Hijab,NA
+682,13682,3,Immigrant,Hijab,Neutral
+683,13683,9,Native,No Hijab,Neutral
+684,13684,2,Immigrant,Hijab,NA
+685,13685,6,Immigrant,No Hijab,Neutral
+686,13686,8,Native,No Hijab,NA
+687,13687,5,Immigrant,No Hijab,NA
+688,13688,2,Immigrant,Hijab,NA
+689,13689,7,Native,No Hijab,Progressive
+690,13690,2,Immigrant,Hijab,NA
+691,13691,6,Immigrant,No Hijab,Neutral
+692,13692,1,Immigrant,Hijab,Progressive
+693,13693,2,Immigrant,Hijab,NA
+694,13694,5,Immigrant,No Hijab,NA
+695,13695,8,Native,No Hijab,NA
+696,13696,2,Immigrant,Hijab,NA
+697,13697,9,Native,No Hijab,Neutral
+698,13698,5,Immigrant,No Hijab,NA
+699,13699,8,Native,No Hijab,NA
+700,13700,5,Immigrant,No Hijab,NA
+701,13701,1,Immigrant,Hijab,Progressive
+702,13702,4,Immigrant,No Hijab,Progressive
+703,13703,7,Native,No Hijab,Progressive
+704,13704,5,Immigrant,No Hijab,NA
+705,13705,5,Immigrant,No Hijab,NA
+706,13706,7,Native,No Hijab,Progressive
+707,13707,4,Immigrant,No Hijab,Progressive
+708,13708,9,Native,No Hijab,Neutral
+709,13709,8,Native,No Hijab,NA
+710,13710,4,Immigrant,No Hijab,Progressive
+711,13711,6,Immigrant,No Hijab,Neutral
+712,13712,4,Immigrant,No Hijab,Progressive
+713,13713,6,Immigrant,No Hijab,Neutral
+714,13714,7,Native,No Hijab,Progressive
+715,13715,9,Native,No Hijab,Neutral
+716,13716,4,Immigrant,No Hijab,Progressive
+717,13717,2,Immigrant,Hijab,NA
+718,13718,3,Immigrant,Hijab,Neutral
+719,13719,7,Native,No Hijab,Progressive
+720,13720,7,Native,No Hijab,Progressive
+721,13721,3,Immigrant,Hijab,Neutral
+722,13722,9,Native,No Hijab,Neutral
+723,13723,9,Native,No Hijab,Neutral
+724,13724,9,Native,No Hijab,Neutral
+725,13725,9,Native,No Hijab,Neutral
+726,13726,2,Immigrant,Hijab,NA
+727,13727,5,Immigrant,No Hijab,NA
+728,13728,7,Native,No Hijab,Progressive
+729,13729,9,Native,No Hijab,Neutral
+730,13730,1,Immigrant,Hijab,Progressive
+731,13731,3,Immigrant,Hijab,Neutral
+732,13732,9,Native,No Hijab,Neutral
+733,13733,8,Native,No Hijab,NA
+734,13734,8,Native,No Hijab,NA
+735,13735,5,Immigrant,No Hijab,NA
+736,13736,2,Immigrant,Hijab,NA
+737,13737,2,Immigrant,Hijab,NA
+738,13738,2,Immigrant,Hijab,NA
+739,13739,1,Immigrant,Hijab,Progressive
+740,13740,6,Immigrant,No Hijab,Neutral
+741,13741,4,Immigrant,No Hijab,Progressive
+742,13742,5,Immigrant,No Hijab,NA
+743,13743,6,Immigrant,No Hijab,Neutral
+744,13744,6,Immigrant,No Hijab,Neutral
+745,13745,3,Immigrant,Hijab,Neutral
+746,13746,6,Immigrant,No Hijab,Neutral
+747,13747,6,Immigrant,No Hijab,Neutral
+748,13748,6,Immigrant,No Hijab,Neutral
+749,13749,8,Native,No Hijab,NA
+750,13750,6,Immigrant,No Hijab,Neutral
+751,13751,9,Native,No Hijab,Neutral
+752,13752,4,Immigrant,No Hijab,Progressive
+753,13753,4,Immigrant,No Hijab,Progressive
+754,13754,1,Immigrant,Hijab,Progressive
+755,13755,1,Immigrant,Hijab,Progressive
+756,13756,5,Immigrant,No Hijab,NA
+757,13757,4,Immigrant,No Hijab,Progressive
+758,13758,4,Immigrant,No Hijab,Progressive
+759,13759,9,Native,No Hijab,Neutral
+760,13760,2,Immigrant,Hijab,NA
+761,13761,4,Immigrant,No Hijab,Progressive
+762,13762,2,Immigrant,Hijab,NA
+763,13763,7,Native,No Hijab,Progressive
+764,13764,8,Native,No Hijab,NA
+765,13765,5,Immigrant,No Hijab,NA
+766,13766,8,Native,No Hijab,NA
+767,13767,3,Immigrant,Hijab,Neutral
+768,13768,7,Native,No Hijab,Progressive
+769,13769,2,Immigrant,Hijab,NA
+770,13770,6,Immigrant,No Hijab,Neutral
+771,13771,8,Native,No Hijab,NA
+772,13772,7,Native,No Hijab,Progressive
+773,13773,4,Immigrant,No Hijab,Progressive
+774,13774,8,Native,No Hijab,NA
+775,13775,3,Immigrant,Hijab,Neutral
+776,13776,8,Native,No Hijab,NA
+777,13777,9,Native,No Hijab,Neutral
+778,13778,1,Immigrant,Hijab,Progressive
+779,13779,3,Immigrant,Hijab,Neutral
+780,13780,2,Immigrant,Hijab,NA
+781,13781,1,Immigrant,Hijab,Progressive
+782,13782,3,Immigrant,Hijab,Neutral
+783,13783,2,Immigrant,Hijab,NA
+784,13784,3,Immigrant,Hijab,Neutral
+785,13785,5,Immigrant,No Hijab,NA
+786,13786,1,Immigrant,Hijab,Progressive
+787,13787,5,Immigrant,No Hijab,NA
+788,13788,3,Immigrant,Hijab,Neutral
+789,13789,8,Native,No Hijab,NA
+790,13790,2,Immigrant,Hijab,NA
+791,13791,1,Immigrant,Hijab,Progressive
+792,13792,6,Immigrant,No Hijab,Neutral
+793,13793,3,Immigrant,Hijab,Neutral
+794,13794,4,Immigrant,No Hijab,Progressive
+795,13795,1,Immigrant,Hijab,Progressive
+796,13796,4,Immigrant,No Hijab,Progressive
+797,13797,2,Immigrant,Hijab,NA
+798,13798,2,Immigrant,Hijab,NA
+799,13799,5,Immigrant,No Hijab,NA
+800,13800,6,Immigrant,No Hijab,Neutral
+801,13801,2,Immigrant,Hijab,NA
+802,13802,8,Native,No Hijab,NA
+803,13803,2,Immigrant,Hijab,NA
+804,13804,1,Immigrant,Hijab,Progressive
+805,13805,7,Native,No Hijab,Progressive
+806,13806,9,Native,No Hijab,Neutral
+807,13807,5,Immigrant,No Hijab,NA
+808,13808,4,Immigrant,No Hijab,Progressive
+809,13809,7,Native,No Hijab,Progressive
+810,13810,9,Native,No Hijab,Neutral
+811,13811,8,Native,No Hijab,NA
+812,13812,8,Native,No Hijab,NA
+813,13813,9,Native,No Hijab,Neutral
+814,13814,7,Native,No Hijab,Progressive
+815,13815,6,Immigrant,No Hijab,Neutral
+816,13816,6,Immigrant,No Hijab,Neutral
+817,13817,6,Immigrant,No Hijab,Neutral
+818,13818,4,Immigrant,No Hijab,Progressive
+819,13819,4,Immigrant,No Hijab,Progressive
+820,13820,7,Native,No Hijab,Progressive
+821,13821,8,Native,No Hijab,NA
+822,13822,5,Immigrant,No Hijab,NA
+823,13823,6,Immigrant,No Hijab,Neutral
+824,13824,8,Native,No Hijab,NA
+825,13825,9,Native,No Hijab,Neutral
+826,13826,8,Native,No Hijab,NA
+827,13827,2,Immigrant,Hijab,NA
+828,13828,3,Immigrant,Hijab,Neutral
+829,13829,8,Native,No Hijab,NA
+830,13830,4,Immigrant,No Hijab,Progressive
+831,13831,5,Immigrant,No Hijab,NA
+832,13832,4,Immigrant,No Hijab,Progressive
+833,13833,9,Native,No Hijab,Neutral
+834,13834,6,Immigrant,No Hijab,Neutral
+835,13835,9,Native,No Hijab,Neutral
+836,13836,6,Immigrant,No Hijab,Neutral
+837,13837,7,Native,No Hijab,Progressive
+838,13838,5,Immigrant,No Hijab,NA
+839,13839,6,Immigrant,No Hijab,Neutral
+840,13840,7,Native,No Hijab,Progressive
+841,13841,5,Immigrant,No Hijab,NA
+842,13842,6,Immigrant,No Hijab,Neutral
+843,13843,9,Native,No Hijab,Neutral
+844,13844,5,Immigrant,No Hijab,NA
+845,13845,3,Immigrant,Hijab,Neutral
+846,13846,2,Immigrant,Hijab,NA
+847,13847,8,Native,No Hijab,NA
+848,13848,3,Immigrant,Hijab,Neutral
+849,13849,7,Native,No Hijab,Progressive
+850,13850,4,Immigrant,No Hijab,Progressive
+851,13851,2,Immigrant,Hijab,NA
+852,13852,2,Immigrant,Hijab,NA
+853,13853,3,Immigrant,Hijab,Neutral
+854,13854,1,Immigrant,Hijab,Progressive
+855,13855,2,Immigrant,Hijab,NA
+856,13856,3,Immigrant,Hijab,Neutral
+857,13857,4,Immigrant,No Hijab,Progressive
+858,13858,9,Native,No Hijab,Neutral
+859,13859,9,Native,No Hijab,Neutral
+860,13860,9,Native,No Hijab,Neutral
+861,13861,3,Immigrant,Hijab,Neutral
+862,13862,8,Native,No Hijab,NA
+863,13863,8,Native,No Hijab,NA
+864,13864,8,Native,No Hijab,NA
+865,13865,2,Immigrant,Hijab,NA
+866,13866,8,Native,No Hijab,NA
+867,13867,5,Immigrant,No Hijab,NA
+868,13868,3,Immigrant,Hijab,Neutral
+869,13869,5,Immigrant,No Hijab,NA
+870,13870,4,Immigrant,No Hijab,Progressive
+871,13871,1,Immigrant,Hijab,Progressive
+872,13872,6,Immigrant,No Hijab,Neutral
+873,13873,3,Immigrant,Hijab,Neutral
+874,13874,2,Immigrant,Hijab,NA
+875,13875,8,Native,No Hijab,NA
+876,13876,6,Immigrant,No Hijab,Neutral
+877,13877,3,Immigrant,Hijab,Neutral
+878,13878,7,Native,No Hijab,Progressive
+879,13879,8,Native,No Hijab,NA
+880,13880,9,Native,No Hijab,Neutral
+881,13881,8,Native,No Hijab,NA
+882,13882,5,Immigrant,No Hijab,NA
+883,13883,3,Immigrant,Hijab,Neutral
+884,13884,7,Native,No Hijab,Progressive
+885,13885,4,Immigrant,No Hijab,Progressive
+886,13886,6,Immigrant,No Hijab,Neutral
+887,13887,6,Immigrant,No Hijab,Neutral
+888,13888,6,Immigrant,No Hijab,Neutral
+889,13889,9,Native,No Hijab,Neutral
+890,13890,9,Native,No Hijab,Neutral
+891,13891,1,Immigrant,Hijab,Progressive
+892,13892,2,Immigrant,Hijab,NA
+893,13893,6,Immigrant,No Hijab,Neutral
+894,13894,6,Immigrant,No Hijab,Neutral
+895,13895,8,Native,No Hijab,NA
+896,13896,9,Native,No Hijab,Neutral
+897,13897,7,Native,No Hijab,Progressive
+898,13898,9,Native,No Hijab,Neutral
+899,13899,8,Native,No Hijab,NA
+900,13900,7,Native,No Hijab,Progressive
+901,13901,8,Native,No Hijab,NA
+902,13902,3,Immigrant,Hijab,Neutral
+903,13903,6,Immigrant,No Hijab,Neutral
+904,13904,7,Native,No Hijab,Progressive
+905,13905,6,Immigrant,No Hijab,Neutral
+906,13906,7,Native,No Hijab,Progressive
+907,13907,6,Immigrant,No Hijab,Neutral
+908,13908,5,Immigrant,No Hijab,NA
+909,13909,6,Immigrant,No Hijab,Neutral
+910,13910,4,Immigrant,No Hijab,Progressive
+911,13911,1,Immigrant,Hijab,Progressive
+912,13912,4,Immigrant,No Hijab,Progressive
+913,13913,8,Native,No Hijab,NA
+914,13914,3,Immigrant,Hijab,Neutral
+915,13915,6,Immigrant,No Hijab,Neutral
+916,13916,9,Native,No Hijab,Neutral
+917,13917,3,Immigrant,Hijab,Neutral
+918,13918,5,Immigrant,No Hijab,NA
+919,13919,7,Native,No Hijab,Progressive
+920,13920,2,Immigrant,Hijab,NA
+921,13921,3,Immigrant,Hijab,Neutral
+922,13922,3,Immigrant,Hijab,Neutral
+923,13923,8,Native,No Hijab,NA
+924,13924,5,Immigrant,No Hijab,NA
+925,13925,2,Immigrant,Hijab,NA
+926,13926,8,Native,No Hijab,NA
+927,13927,3,Immigrant,Hijab,Neutral
+928,13928,1,Immigrant,Hijab,Progressive
+929,13929,2,Immigrant,Hijab,NA
+930,13930,8,Native,No Hijab,NA
+931,13931,7,Native,No Hijab,Progressive
+932,13932,4,Immigrant,No Hijab,Progressive
+933,13933,7,Native,No Hijab,Progressive
+934,13934,1,Immigrant,Hijab,Progressive
+935,13935,5,Immigrant,No Hijab,NA
+936,13936,3,Immigrant,Hijab,Neutral
+937,13937,4,Immigrant,No Hijab,Progressive
+938,13938,8,Native,No Hijab,NA
+939,13939,5,Immigrant,No Hijab,NA
+940,13940,3,Immigrant,Hijab,Neutral
+941,13941,9,Native,No Hijab,Neutral
+942,13942,7,Native,No Hijab,Progressive
+943,13943,1,Immigrant,Hijab,Progressive
+944,13944,8,Native,No Hijab,NA
+945,13945,8,Native,No Hijab,NA
+946,13946,7,Native,No Hijab,Progressive
+947,13947,8,Native,No Hijab,NA
+948,13948,9,Native,No Hijab,Neutral
+949,13949,9,Native,No Hijab,Neutral
+950,13950,6,Immigrant,No Hijab,Neutral
+951,13951,5,Immigrant,No Hijab,NA
+952,13952,2,Immigrant,Hijab,NA
+953,13953,8,Native,No Hijab,NA
+954,13954,1,Immigrant,Hijab,Progressive
+955,13955,7,Native,No Hijab,Progressive
+956,13956,1,Immigrant,Hijab,Progressive
+957,13957,6,Immigrant,No Hijab,Neutral
+958,13958,3,Immigrant,Hijab,Neutral
+959,13959,8,Native,No Hijab,NA
+960,13960,6,Immigrant,No Hijab,Neutral
+961,13961,7,Native,No Hijab,Progressive
+962,13962,8,Native,No Hijab,NA
+963,13963,2,Immigrant,Hijab,NA
+964,13964,3,Immigrant,Hijab,Neutral
+965,13965,5,Immigrant,No Hijab,NA
+966,13966,1,Immigrant,Hijab,Progressive
+967,13967,9,Native,No Hijab,Neutral
+968,13968,5,Immigrant,No Hijab,NA
+969,13969,2,Immigrant,Hijab,NA
+970,13970,9,Native,No Hijab,Neutral
+971,13971,2,Immigrant,Hijab,NA
+972,13972,9,Native,No Hijab,Neutral
+973,13973,5,Immigrant,No Hijab,NA
+974,13974,5,Immigrant,No Hijab,NA
+975,13975,2,Immigrant,Hijab,NA
+976,13976,9,Native,No Hijab,Neutral
+977,13977,5,Immigrant,No Hijab,NA
+978,13978,8,Native,No Hijab,NA
+979,13979,9,Native,No Hijab,Neutral
+980,13980,5,Immigrant,No Hijab,NA
+981,13981,7,Native,No Hijab,Progressive
+982,13982,9,Native,No Hijab,Neutral
+983,13983,3,Immigrant,Hijab,Neutral
+984,13984,5,Immigrant,No Hijab,NA
+985,13985,1,Immigrant,Hijab,Progressive
+986,13986,4,Immigrant,No Hijab,Progressive
+987,13987,4,Immigrant,No Hijab,Progressive
+988,13988,1,Immigrant,Hijab,Progressive
+989,13989,7,Native,No Hijab,Progressive
+990,13990,6,Immigrant,No Hijab,Neutral
+991,13991,9,Native,No Hijab,Neutral
+992,13992,9,Native,No Hijab,Neutral
+993,13993,6,Immigrant,No Hijab,Neutral
+994,13994,2,Immigrant,Hijab,NA
+995,13995,6,Immigrant,No Hijab,Neutral
+996,13996,9,Native,No Hijab,Neutral
+997,13997,7,Native,No Hijab,Progressive
+998,13998,4,Immigrant,No Hijab,Progressive
+999,13999,1,Immigrant,Hijab,Progressive
