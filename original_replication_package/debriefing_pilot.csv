@@ -1,0 +1,93 @@
+StartDate,ID,notice,behavior,sisterdo,sisterdo2
+Start Date,[ITERATION ID:],"Haben Sie die
+Frau bemerkt, die neben Ihnen saß/stand und gerade weg gegangen ist?","Während die
+Frau neben Ihnen stand/saß,…
+
+[alle zutreffenden Antworten auswählen]",Was will die Schwester machen? [NICHT VORLESEN],Was will die Schwester machen? [NICHT  VORLESEN]
+"{""ImportId"":""startDate"",""timeZone"":""America/Denver""}","{""ImportId"":""QID13_TEXT""}","{""ImportId"":""QID1""}","{""ImportId"":""QID4""}","{""ImportId"":""QID15""}","{""ImportId"":""QID16""}"
+5/12/19 2:05,46,Ja,…erhielt sie einen Anruf auf ihrem Handy.,,falsch [nicht vorlesen]
+5/12/19 2:14,47,Ja,…erhielt sie einen Anruf auf ihrem Handy.,,richtig [nicht vorlesen]
+5/12/19 2:22,48,Ja,…erhielt sie einen Anruf auf ihrem Handy.,richtig [nicht vorlesen],
+5/12/19 2:32,49,Ja,…erhielt sie einen Anruf auf ihrem Handy.,,falsch [nicht vorlesen]
+5/12/19 2:42,50,Ja,…erhielt sie einen Anruf auf ihrem Handy.,,falsch [nicht vorlesen]
+5/12/19 2:59,51,Ja,…erhielt sie einen Anruf auf ihrem Handy.,,falsch [nicht vorlesen]
+5/12/19 3:05,52,Ja,…erhielt sie einen Anruf auf ihrem Handy.,falsch [nicht vorlesen],
+5/12/19 3:19,53,Ja,…erhielt sie einen Anruf auf ihrem Handy.,richtig [nicht vorlesen],
+5/12/19 3:26,54,Ja,…erhielt sie einen Anruf auf ihrem Handy.,richtig [nicht vorlesen],
+5/12/19 3:37,55,Ja,…erhielt sie einen Anruf auf ihrem Handy.,richtig [nicht vorlesen],
+5/12/19 3:44,56,Ja,…erhielt sie einen Anruf auf ihrem Handy.,,falsch [nicht vorlesen]
+5/12/19 3:55,57,Ja,…erhielt sie einen Anruf auf ihrem Handy.,richtig [nicht vorlesen],
+5/12/19 5:58,59,Ja,…erhielt sie einen Anruf auf ihrem Handy.,richtig [nicht vorlesen],
+5/12/19 6:17,60,Ja,…erhielt sie einen Anruf auf ihrem Handy.,richtig [nicht vorlesen],
+5/12/19 6:28,61,Ja,Weiß nicht [nicht vorlesen],,
+5/12/19 6:35,62,Ja,…erhielt sie einen Anruf auf ihrem Handy.,richtig [nicht vorlesen],
+5/12/19 6:49,64,Ja,…erhielt sie einen Anruf auf ihrem Handy.,falsch [nicht vorlesen],
+5/12/19 7:05,65,Ja,…erhielt sie einen Anruf auf ihrem Handy.,richtig [nicht vorlesen],
+5/12/19 7:23,66,Ja,…erhielt sie einen Anruf auf ihrem Handy.,,
+5/12/19 7:44,69,Ja,…erhielt sie einen Anruf auf ihrem Handy.,richtig [nicht vorlesen],
+5/12/19 8:14,70,Ja,…erhielt sie einen Anruf auf ihrem Handy.,falsch [nicht vorlesen],
+5/12/19 8:27,71,Ja,…erhielt sie einen Anruf auf ihrem Handy.,richtig [nicht vorlesen],
+5/13/19 1:37,72,Ja,…erhielt sie einen Anruf auf ihrem Handy.,richtig [nicht vorlesen],
+5/13/19 1:54,73,Ja,…erhielt sie einen Anruf auf ihrem Handy.,richtig [nicht vorlesen],
+5/13/19 2:01,74,Ja,…erhielt sie einen Anruf auf ihrem Handy.,richtig [nicht vorlesen],
+5/13/19 2:19,75,Ja,…erhielt sie einen Anruf auf ihrem Handy.,richtig [nicht vorlesen],
+5/13/19 2:46,76,Ja,…erhielt sie einen Anruf auf ihrem Handy.,richtig [nicht vorlesen],
+5/13/19 2:55,77,Ja,…erhielt sie einen Anruf auf ihrem Handy.,richtig [nicht vorlesen],
+5/13/19 3:10,78,Ja,…erhielt sie einen Anruf auf ihrem Handy.,falsch [nicht vorlesen],
+5/12/19 4:02,80,Ja,…erhielt sie einen Anruf auf ihrem Handy.,richtig [nicht vorlesen],
+5/13/19 5:01,81,Ja,…erhielt sie einen Anruf auf ihrem Handy.,,richtig [nicht vorlesen]
+5/13/19 5:23,83,Ja,…erhielt sie einen Anruf auf ihrem Handy.,richtig [nicht vorlesen],
+5/13/19 5:36,84,Ja,…erhielt sie einen Anruf auf ihrem Handy.,richtig [nicht vorlesen],
+5/13/19 5:48,86,Ja,…erhielt sie einen Anruf auf ihrem Handy.,richtig [nicht vorlesen],
+5/13/19 6:29,87,Ja,…erhielt sie einen Anruf auf ihrem Handy.,,falsch [nicht vorlesen]
+5/13/19 6:39,88,Ja,…erhielt sie einen Anruf auf ihrem Handy.,richtig [nicht vorlesen],
+5/13/19 6:46,89,Ja,…erhielt sie einen Anruf auf ihrem Handy.,richtig [nicht vorlesen],
+5/13/19 6:49,90,Ja,…erhielt sie einen Anruf auf ihrem Handy.,,richtig [nicht vorlesen]
+5/13/19 7:35,91,Ja,…erhielt sie einen Anruf auf ihrem Handy.,falsch [nicht vorlesen],
+5/13/19 8:01,184,Ja,…erhielt sie einen Anruf auf ihrem Handy.,richtig [nicht vorlesen],
+5/13/19 8:15,185,Ja,…erhielt sie einen Anruf auf ihrem Handy.,richtig [nicht vorlesen],
+5/13/19 8:30,187,Ja,…erhielt sie einen Anruf auf ihrem Handy.,,falsch [nicht vorlesen]
+5/13/19 8:36,188,Ja,…erhielt sie einen Anruf auf ihrem Handy.,richtig [nicht vorlesen],
+5/13/19 8:43,189,Ja,…erhielt sie einen Anruf auf ihrem Handy.,,falsch [nicht vorlesen]
+5/13/19 8:48,190,Ja,…erhielt sie einen Anruf auf ihrem Handy.,richtig [nicht vorlesen],
+5/14/19 2:00,191,Ja,Weiß nicht [nicht vorlesen],,
+5/14/19 2:11,192,Ja,…erhielt sie einen Anruf auf ihrem Handy.,,richtig [nicht vorlesen]
+5/14/19 2:28,193,Ja,…erhielt sie einen Anruf auf ihrem Handy.,falsch [nicht vorlesen],
+5/14/19 3:00,194,Ja,…erhielt sie einen Anruf auf ihrem Handy.,richtig [nicht vorlesen],
+5/14/19 3:08,195,Ja,…erhielt sie einen Anruf auf ihrem Handy.,richtig [nicht vorlesen],
+5/14/19 3:14,196,Ja,Weiß nicht [nicht vorlesen],,
+5/14/19 3:19,197,Ja,…erhielt sie einen Anruf auf ihrem Handy.,richtig [nicht vorlesen],
+5/14/19 3:27,198,Ja,…erhielt sie einen Anruf auf ihrem Handy.,richtig [nicht vorlesen],
+5/14/19 3:34,199,Ja,…erhielt sie einen Anruf auf ihrem Handy.,richtig [nicht vorlesen],
+5/14/19 3:42,200,Ja,…erhielt sie einen Anruf auf ihrem Handy.,richtig [nicht vorlesen],
+5/14/19 3:54,201,Ja,…erhielt sie einen Anruf auf ihrem Handy.,,richtig [nicht vorlesen]
+5/14/19 6:04,203,Ja,…erhielt sie einen Anruf auf ihrem Handy.,richtig [nicht vorlesen],
+5/14/19 6:13,204,Ja,…erhielt sie einen Anruf auf ihrem Handy.,,falsch [nicht vorlesen]
+5/14/19 6:30,206,Ja,…erhielt sie einen Anruf auf ihrem Handy.,,falsch [nicht vorlesen]
+5/14/19 6:36,207,Ja,…erhielt sie einen Anruf auf ihrem Handy.,,falsch [nicht vorlesen]
+5/14/19 6:42,208,Ja,…erhielt sie einen Anruf auf ihrem Handy.,falsch [nicht vorlesen],
+5/14/19 6:49,209,Ja,…erhielt sie einen Anruf auf ihrem Handy.,richtig [nicht vorlesen],
+5/14/19 6:56,211,Ja,…erhielt sie einen Anruf auf ihrem Handy.,richtig [nicht vorlesen],
+5/14/19 7:13,212,Ja,…erhielt sie einen Anruf auf ihrem Handy.,richtig [nicht vorlesen],
+5/14/19 7:36,214,Ja,…erhielt sie einen Anruf auf ihrem Handy.,richtig [nicht vorlesen],
+5/14/19 7:43,215,Ja,…erhielt sie einen Anruf auf ihrem Handy.,richtig [nicht vorlesen],
+5/14/19 7:49,216,Ja,Weiß nicht [nicht vorlesen],,
+5/12/19 4:47,217,Ja,…erhielt sie einen Anruf auf ihrem Handy.,richtig [nicht vorlesen],
+5/15/19 5:09,291,Ja,…erhielt sie einen Anruf auf ihrem Handy.,richtig [nicht vorlesen],
+5/15/19 5:23,292,Ja,…erhielt sie einen Anruf auf ihrem Handy.,richtig [nicht vorlesen],
+5/15/19 5:31,293,Ja,…erhielt sie einen Anruf auf ihrem Handy.,richtig [nicht vorlesen],
+5/15/19 5:37,294,Ja,…erhielt sie einen Anruf auf ihrem Handy.,richtig [nicht vorlesen],
+5/15/19 5:47,295,Ja,…erhielt sie einen Anruf auf ihrem Handy.,richtig [nicht vorlesen],
+5/15/19 5:52,296,Ja,…erhielt sie einen Anruf auf ihrem Handy.,richtig [nicht vorlesen],
+5/15/19 6:03,298,Ja,…erhielt sie einen Anruf auf ihrem Handy.,richtig [nicht vorlesen],
+5/15/19 6:37,299,Ja,…erhielt sie einen Anruf auf ihrem Handy.,richtig [nicht vorlesen],
+5/15/19 6:45,300,Ja,…erhielt sie einen Anruf auf ihrem Handy.,richtig [nicht vorlesen],
+5/15/19 6:54,301,Ja,…erhielt sie einen Anruf auf ihrem Handy.,falsch [nicht vorlesen],
+5/15/19 7:02,302,Ja,…erhielt sie einen Anruf auf ihrem Handy.,richtig [nicht vorlesen],
+5/15/19 7:10,303,Ja,…erhielt sie einen Anruf auf ihrem Handy.,richtig [nicht vorlesen],
+5/15/19 7:19,304,Ja,…erhielt sie einen Anruf auf ihrem Handy.,richtig [nicht vorlesen],
+5/15/19 7:27,305,Ja,…erhielt sie einen Anruf auf ihrem Handy.,,
+5/15/19 7:43,306,Ja,…erhielt sie einen Anruf auf ihrem Handy.,falsch [nicht vorlesen],
+5/15/19 7:48,307,Ja,…erhielt sie einen Anruf auf ihrem Handy.,richtig [nicht vorlesen],
+5/15/19 8:04,307,Ja,…erhielt sie einen Anruf auf ihrem Handy.,falsch [nicht vorlesen],
+5/15/19 8:16,309,Ja,…erhielt sie einen Anruf auf ihrem Handy.,,
